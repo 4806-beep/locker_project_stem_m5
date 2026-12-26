@@ -14,49 +14,77 @@ import 'features/activity/activity_screen.dart';
 import 'features/admin/admin_screen.dart';
 import 'features/auth/login_screen.dart';
 import 'features/auth/pending_assignment_screen.dart';
+import 'features/auth/startup_welcome_screen.dart';
 import 'features/dashboard/dashboard_screen.dart';
 import 'features/settings/settings_screen.dart';
+
+typedef AppBootstrapLoader
+    = Future<({AuthRepository auth, LockerRepository locker})> Function();
 
 class SmartLockerApp extends StatefulWidget {
   const SmartLockerApp({
     super.key,
     this.authRepository,
     this.lockerRepository,
+    this.dependencyLoader,
     this.useMockBackend = false,
     this.restrictSignupToGmail = false,
     this.configurationError,
+    this.startupMinDelay = Duration.zero,
   });
 
   final AuthRepository? authRepository;
   final LockerRepository? lockerRepository;
+  final AppBootstrapLoader? dependencyLoader;
   final bool useMockBackend;
   final bool restrictSignupToGmail;
   final String? configurationError;
+  final Duration startupMinDelay;
 
   @override
   State<SmartLockerApp> createState() => _SmartLockerAppState();
 }
 
 class _SmartLockerAppState extends State<SmartLockerApp> {
-  late final AuthRepository _authRepo;
-  late final LockerRepository _lockerRepo;
+  final GlobalKey<NavigatorState> _navigatorKey = GlobalKey<NavigatorState>();
+  AuthRepository? _authRepo;
+  LockerRepository? _lockerRepo;
   StreamSubscription<AuthSession?>? _authSub;
   AuthSession? _session;
-  bool _restoring = true;
+  bool _bootstrapping = true;
+  bool _databaseError = false;
   String? _authNotice;
   int _tabIndex = 0;
 
   @override
   void initState() {
     super.initState();
-    _authRepo = widget.authRepository ??
-        MockAuthRepository(sessionStore: InMemorySessionStore());
-    _lockerRepo = widget.lockerRepository ?? MockLockerRepository();
-    _authSub = _authRepo.authChanges.listen((session) {
-      if (!mounted) return;
+    if (widget.configurationError != null) {
+      _bootstrapping = false;
+      return;
+    }
+    if (widget.dependencyLoader == null) {
+      _authRepo = widget.authRepository ??
+          MockAuthRepository(sessionStore: InMemorySessionStore());
+      _lockerRepo = widget.lockerRepository ?? MockLockerRepository();
+    }
+    _bootstrap();
+  }
+
+  @override
+  void dispose() {
+    _authSub?.cancel();
+    super.dispose();
+  }
+
+  void _attachAuthListener() {
+    if (_authSub != null || _authRepo == null) return;
+    _authSub = _authRepo!.authChanges.listen((session) {
+      if (!mounted || _bootstrapping) return;
       if (session == null) {
-        if (!_restoring && _session != null) {
-          _lockerRepo.clearCache();
+        if (_session != null) {
+          _lockerRepo?.clearCache();
+          _navigatorKey.currentState?.popUntil((route) => route.isFirst);
           setState(() {
             _session = null;
             _tabIndex = 0;
@@ -73,52 +101,83 @@ class _SmartLockerAppState extends State<SmartLockerApp> {
         _handleSignedIn(session);
       }
     });
-    if (widget.configurationError != null) {
-      _restoring = false;
-    } else {
-      _restore();
+  }
+
+  Future<void> _bootstrap() async {
+    if (mounted) {
+      setState(() {
+        _bootstrapping = true;
+        _databaseError = false;
+      });
     }
-  }
 
-  @override
-  void dispose() {
-    _authSub?.cancel();
-    super.dispose();
-  }
+    final minDelay = widget.startupMinDelay > Duration.zero
+        ? Future<void>.delayed(widget.startupMinDelay)
+        : Future<void>.value();
 
-  Future<void> _restore() async {
     try {
-      final restored = await _authRepo.restoreSession();
+      if (_authRepo == null || _lockerRepo == null) {
+        if (widget.dependencyLoader != null) {
+          final deps = await widget.dependencyLoader!();
+          _authRepo = deps.auth;
+          _lockerRepo = deps.locker;
+        } else {
+          _authRepo ??= widget.authRepository ??
+              MockAuthRepository(sessionStore: InMemorySessionStore());
+          _lockerRepo ??= widget.lockerRepository ?? MockLockerRepository();
+        }
+      }
+
+      final dbReady = await _authRepo!.verifyDatabaseReady();
+      if (!dbReady) {
+        await minDelay;
+        if (!mounted) return;
+        setState(() => _databaseError = true);
+        return;
+      }
+
+      AuthSession? restored;
+      String? notice;
+      try {
+        restored = await _authRepo!.restoreSession();
+      } on AuthException catch (e) {
+        if (e.reason == AuthFailureReason.disabledAccount) {
+          notice = ThaiCopy.loginDisabledAccount;
+        }
+      }
+
+      _attachAuthListener();
+      await minDelay;
       if (!mounted) return;
+
       if (restored != null && !restored.user.isActive) {
-        await _authRepo.signOut();
+        await _authRepo!.signOut();
         if (!mounted) return;
         setState(() {
           _session = null;
           _authNotice = ThaiCopy.loginDisabledAccount;
-          _restoring = false;
+          _bootstrapping = false;
         });
         return;
       }
+
       setState(() {
         _session = restored;
-        _restoring = false;
+        _authNotice = notice;
+        _bootstrapping = false;
       });
-    } on AuthException catch (e) {
+    } catch (_) {
+      await minDelay;
       if (!mounted) return;
-      setState(() {
-        _session = null;
-        _authNotice = e.reason == AuthFailureReason.disabledAccount
-            ? ThaiCopy.loginDisabledAccount
-            : null;
-        _restoring = false;
-      });
+      setState(() => _databaseError = true);
     }
   }
 
   Future<void> _refreshPendingProfile() async {
+    final authRepo = _authRepo;
+    if (authRepo == null) return;
     try {
-      final refreshed = await _authRepo.refreshProfile();
+      final refreshed = await authRepo.refreshProfile();
       if (!mounted) return;
       if (refreshed != null && !refreshed.user.isActive) {
         await _handleSignOut(notice: ThaiCopy.loginDisabledAccount);
@@ -134,9 +193,10 @@ class _SmartLockerAppState extends State<SmartLockerApp> {
   }
 
   Future<void> _handleSignOut({String? notice}) async {
-    await _authRepo.signOut();
-    _lockerRepo.clearCache();
+    await _authRepo?.signOut();
+    _lockerRepo?.clearCache();
     if (!mounted) return;
+    _navigatorKey.currentState?.popUntil((route) => route.isFirst);
     setState(() {
       _session = null;
       _authNotice = notice;
@@ -149,6 +209,7 @@ class _SmartLockerAppState extends State<SmartLockerApp> {
       _handleSignOut(notice: ThaiCopy.loginDisabledAccount);
       return;
     }
+    _navigatorKey.currentState?.popUntil((route) => route.isFirst);
     setState(() {
       _session = session;
       _authNotice = null;
@@ -161,11 +222,14 @@ class _SmartLockerAppState extends State<SmartLockerApp> {
     Widget home;
     if (widget.configurationError != null) {
       home = _ConfigErrorScreen(message: widget.configurationError!);
-    } else if (_restoring) {
-      home = const _CheckingSessionScreen();
+    } else if (_bootstrapping) {
+      home = StartupWelcomeScreen(
+        hasError: _databaseError,
+        onRetry: _bootstrap,
+      );
     } else if (_session == null) {
       home = LoginScreen(
-        authRepository: _authRepo,
+        authRepository: _authRepo!,
         useMockBackend: widget.useMockBackend,
         restrictSignupToGmail: widget.restrictSignupToGmail,
         initialError: _authNotice,
@@ -173,7 +237,7 @@ class _SmartLockerAppState extends State<SmartLockerApp> {
       );
     } else if (!_session!.user.isActive) {
       home = LoginScreen(
-        authRepository: _authRepo,
+        authRepository: _authRepo!,
         useMockBackend: widget.useMockBackend,
         restrictSignupToGmail: widget.restrictSignupToGmail,
         initialError: ThaiCopy.loginDisabledAccount,
@@ -188,7 +252,7 @@ class _SmartLockerAppState extends State<SmartLockerApp> {
     } else {
       home = _RoleShell(
         user: _session!.user,
-        repository: _lockerRepo,
+        repository: _lockerRepo!,
         currentIndex: _tabIndex,
         onTabChanged: (i) => setState(() => _tabIndex = i),
         onSignOut: _handleSignOut,
@@ -196,30 +260,11 @@ class _SmartLockerAppState extends State<SmartLockerApp> {
     }
 
     return MaterialApp(
+      navigatorKey: _navigatorKey,
       title: ThaiCopy.appTitle,
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light(),
       home: home,
-    );
-  }
-}
-
-class _CheckingSessionScreen extends StatelessWidget {
-  const _CheckingSessionScreen();
-
-  @override
-  Widget build(BuildContext context) {
-    return const Scaffold(
-      body: Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            AppVectorIcon(AppGlyph.lockClosed, size: 42, color: AppColors.brand),
-            SizedBox(height: AppSpacing.md),
-            Text('กำลังตรวจสอบสถานะการเข้าสู่ระบบ...'),
-          ],
-        ),
-      ),
     );
   }
 }

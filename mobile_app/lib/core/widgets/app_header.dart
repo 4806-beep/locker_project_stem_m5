@@ -1,15 +1,17 @@
 import 'package:flutter/material.dart';
 import '../graphics/app_vector_icon.dart';
+import '../graphics/smart_locker_app_icon.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 
-/// Minimalist mobile-first header with optional Kubai leading/back icon and trailing pill.
+/// Minimalist mobile-first header with app icon or Kubai leading/back icon and trailing pill.
 class AppHeader extends StatelessWidget {
   const AppHeader({
     super.key,
     required this.title,
     this.subtitle,
     this.showBack = false,
+    this.showAppIcon = true,
     this.leadingGlyph,
     this.trailing,
   });
@@ -17,6 +19,7 @@ class AppHeader extends StatelessWidget {
   final String title;
   final String? subtitle;
   final bool showBack;
+  final bool showAppIcon;
   final AppGlyph? leadingGlyph;
   final Widget? trailing;
 
@@ -55,6 +58,11 @@ class AppHeader extends StatelessWidget {
               color: AppColors.ink,
               accentColor: AppColors.brand,
               duotone: true,
+            ),
+            const SizedBox(width: AppSpacing.sm),
+          ] else if (showAppIcon) ...[
+            const ExcludeSemantics(
+              child: SmartLockerAppIcon(size: 30, elevated: false),
             ),
             const SizedBox(width: AppSpacing.sm),
           ],

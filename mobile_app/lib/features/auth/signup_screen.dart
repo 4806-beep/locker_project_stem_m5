@@ -56,13 +56,14 @@ class _SignUpScreenState extends State<SignUpScreen> {
       widget.onSignedUp(session);
     } on AuthException catch (e) {
       if (!mounted) return;
-      if (e.reason != AuthFailureReason.googleCanceled) {
-        setState(() {
-          _errorText = e.reason == AuthFailureReason.disabledAccount
-              ? ThaiCopy.loginDisabledAccount
-              : ThaiCopy.loginNetworkError;
-        });
-      }
+      setState(() {
+        _errorText = switch (e.reason) {
+          AuthFailureReason.disabledAccount => ThaiCopy.loginDisabledAccount,
+          AuthFailureReason.googleCanceled => ThaiCopy.loginGoogleCanceled,
+          AuthFailureReason.googleFailed => ThaiCopy.loginGoogleFailed,
+          _ => ThaiCopy.loginNetworkError,
+        };
+      });
     } finally {
       if (mounted) setState(() => _submitting = false);
     }

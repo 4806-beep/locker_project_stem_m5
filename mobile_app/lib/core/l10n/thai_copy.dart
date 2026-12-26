@@ -3,6 +3,8 @@ class ThaiCopy {
   ThaiCopy._();
 
   static const String appTitle = 'ตู้ล็อคเกอร์อัจฉริยะ';
+  static const String welcomeBadge = 'ยินดีต้อนรับ';
+  static const String welcomeSubtitle = 'ระบบจัดการและปลดล็อคตู้ล็อคเกอร์ปลอดภัย';
   static const String demoBadge = 'โหมดสาธิต';
 
   // Navigation
@@ -50,6 +52,7 @@ class ThaiCopy {
   static const String loginLockedOut = 'กรอกผิดเกินกำหนด กรุณารอสักครู่';
   static const String loginNetworkError = 'เชื่อมต่อระบบไม่ได้ กรุณาลองใหม่';
   static const String loginGoogleCanceled = 'ยกเลิกการเข้าสู่ระบบด้วย Google';
+  static const String loginGoogleFailed = 'เข้าสู่ระบบด้วย Google ไม่สำเร็จ กรุณาลองใหม่';
   static const String loginTip = 'ตู้ล็อคเกอร์อัจฉริยะ';
 
   // Pending Assignment

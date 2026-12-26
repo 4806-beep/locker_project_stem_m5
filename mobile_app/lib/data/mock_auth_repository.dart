@@ -1,3 +1,5 @@
+import 'dart:convert';
+import 'package:shared_preferences/shared_preferences.dart';
 import '../domain/models/user_profile.dart';
 import '../domain/repositories/auth_repository.dart';
 
@@ -18,6 +20,67 @@ class InMemorySessionStore implements SessionStore {
   }
 }
 
+/// Persistent session store backed by SharedPreferences for demo/mock mode.
+class SharedPrefsSessionStore implements SessionStore {
+  static const String _sessionKey = 'smart_locker_mock_session_v1';
+
+  @override
+  Future<AuthSession?> read() async {
+    final prefs = await SharedPreferences.getInstance();
+    final raw = prefs.getString(_sessionKey);
+    if (raw == null || raw.isEmpty) return null;
+    try {
+      final map = jsonDecode(raw) as Map<String, dynamic>;
+      final roleStr = map['role'] as String?;
+      final role = switch (roleStr) {
+        'admin' => UserRole.admin,
+        'owner' => UserRole.owner,
+        _ => UserRole.user,
+      };
+      return AuthSession(
+        user: UserProfile(
+          id: map['id'] as String,
+          email: map['email'] as String,
+          displayName: map['displayName'] as String? ?? '',
+          role: role,
+          assignedLockerId: (map['assignedLockerId'] as num?)?.toInt(),
+          isActive: map['isActive'] as bool? ?? true,
+        ),
+        token: map['token'] as String? ?? '',
+        rememberMe: map['rememberMe'] as bool? ?? true,
+        signedInAt: DateTime.tryParse(map['signedInAt'] as String? ?? '') ??
+            DateTime.now(),
+      );
+    } catch (_) {
+      await clear();
+      return null;
+    }
+  }
+
+  @override
+  Future<void> write(AuthSession session) async {
+    final prefs = await SharedPreferences.getInstance();
+    final payload = jsonEncode(<String, dynamic>{
+      'id': session.user.id,
+      'email': session.user.email,
+      'displayName': session.user.displayName,
+      'role': session.user.role.name,
+      'assignedLockerId': session.user.assignedLockerId,
+      'isActive': session.user.isActive,
+      'token': session.token,
+      'rememberMe': session.rememberMe,
+      'signedInAt': session.signedInAt.toIso8601String(),
+    });
+    await prefs.setString(_sessionKey, payload);
+  }
+
+  @override
+  Future<void> clear() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.remove(_sessionKey);
+  }
+}
+
 class _DemoAccount {
   const _DemoAccount({required this.profile, required this.passcode});
   final UserProfile profile;
@@ -34,6 +97,8 @@ class MockAuthRepository implements AuthRepository {
     this.lockoutDuration = const Duration(seconds: 30),
     this.googleSignInResult,
     this.simulateGoogleCancel = false,
+    this.simulateGoogleFail = false,
+    this.simulateDatabaseFailure = false,
   }) : _clock = clock ?? DateTime.now;
 
   final SessionStore sessionStore;
@@ -42,6 +107,8 @@ class MockAuthRepository implements AuthRepository {
   final Duration lockoutDuration;
   final UserProfile? googleSignInResult;
   final bool simulateGoogleCancel;
+  final bool simulateGoogleFail;
+  bool simulateDatabaseFailure;
 
   int _failedAttempts = 0;
   DateTime? _lockedUntil;
@@ -122,6 +189,9 @@ class MockAuthRepository implements AuthRepository {
 
   @override
   int get failedAttempts => _failedAttempts;
+
+  @override
+  Future<bool> verifyDatabaseReady() async => !simulateDatabaseFailure;
 
   @override
   Future<AuthSession?> restoreSession() async {
@@ -223,6 +293,9 @@ class MockAuthRepository implements AuthRepository {
 
   @override
   Future<AuthSession> signInWithGoogle({required bool rememberMe}) async {
+    if (simulateGoogleFail) {
+      throw const AuthException(AuthFailureReason.googleFailed);
+    }
     if (simulateGoogleCancel) {
       throw const AuthException(AuthFailureReason.googleCanceled);
     }

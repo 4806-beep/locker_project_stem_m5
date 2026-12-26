@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:smart_locker/core/graphics/app_vector_icon.dart';
 import 'package:smart_locker/core/graphics/kubai_emblem_badge.dart';
+import 'package:smart_locker/core/graphics/smart_locker_app_icon.dart';
 import 'package:smart_locker/core/theme/app_colors.dart';
 import 'package:smart_locker/core/theme/app_theme.dart';
 
@@ -50,6 +51,8 @@ void main() {
                 ],
                 const KubaiEmblemBadge(glyph: AppGlyph.shieldLock),
                 const KubaiEmblemBadge(glyph: AppGlyph.clock, tinted: true),
+                const SmartLockerAppIcon(size: 72),
+                const SmartLockerAppIcon(size: 30, elevated: false),
               ],
             ),
           ),

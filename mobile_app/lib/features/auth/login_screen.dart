@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import '../../core/graphics/app_vector_icon.dart';
 import '../../core/graphics/kubai_emblem_badge.dart';
+import '../../core/graphics/smart_locker_app_icon.dart';
 import '../../core/l10n/thai_copy.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_theme.dart';
@@ -87,6 +88,7 @@ class _LoginScreenState extends State<LoginScreen> {
       AuthFailureReason.lockedOut =>
         '${ThaiCopy.loginLockedOut} (${e.remainingSeconds} วิ)',
       AuthFailureReason.googleCanceled => ThaiCopy.loginGoogleCanceled,
+      AuthFailureReason.googleFailed => ThaiCopy.loginGoogleFailed,
       AuthFailureReason.emailNotConfirmed => ThaiCopy.signUpEmailSentBody,
       AuthFailureReason.networkError => ThaiCopy.loginNetworkError,
       _ => ThaiCopy.loginInvalidCreds,
@@ -144,9 +146,7 @@ class _LoginScreenState extends State<LoginScreen> {
       widget.onSignedIn(session);
     } on AuthException catch (e) {
       if (!mounted) return;
-      if (e.reason != AuthFailureReason.googleCanceled) {
-        setState(() => _errorText = _mapAuthError(e));
-      }
+      setState(() => _errorText = _mapAuthError(e));
     } finally {
       if (mounted) {
         setState(() => _submitting = false);
@@ -161,7 +161,9 @@ class _LoginScreenState extends State<LoginScreen> {
           authRepository: widget.authRepository,
           restrictToGmail: widget.restrictSignupToGmail,
           onSignedUp: (session) {
-            Navigator.of(context).pop();
+            if (Navigator.of(context).canPop()) {
+              Navigator.of(context).pop();
+            }
             widget.onSignedIn(session);
           },
         ),
@@ -312,10 +314,8 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                   const SizedBox(height: AppSpacing.sm),
                   const Center(
-                    child: KubaiEmblemBadge(
-                      glyph: AppGlyph.shieldLock,
-                      size: 56,
-                      iconSize: 28,
+                    child: ExcludeSemantics(
+                      child: SmartLockerAppIcon(size: 72),
                     ),
                   ),
                   const SizedBox(height: AppSpacing.md),

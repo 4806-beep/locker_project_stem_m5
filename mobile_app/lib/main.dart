@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'app.dart';
 import 'core/config/app_config.dart';
-import 'data/google_sign_in_adapter.dart';
 import 'data/mock_auth_repository.dart';
 import 'data/mock_locker_repository.dart';
 import 'data/supabase_auth_repository.dart';
@@ -26,34 +25,32 @@ Future<void> main() async {
   if (AppConfig.useMock) {
     runApp(
       SmartLockerApp(
-        authRepository: MockAuthRepository(sessionStore: InMemorySessionStore()),
+        authRepository: MockAuthRepository(sessionStore: SharedPrefsSessionStore()),
         lockerRepository: MockLockerRepository(),
         useMockBackend: true,
         restrictSignupToGmail: AppConfig.restrictSignupToGmail,
+        startupMinDelay: const Duration(milliseconds: 900),
       ),
     );
     return;
   }
 
-  await Supabase.initialize(
-    url: AppConfig.supabaseUrl,
-    publishableKey: AppConfig.supabaseAnonKey,
-  );
-  final client = Supabase.instance.client;
-  final googleAdapter = PluginGoogleSignInAdapter(
-    webClientId: AppConfig.googleWebClientId,
-    iosClientId: AppConfig.googleIosClientId,
-  );
-
   runApp(
     SmartLockerApp(
-      authRepository: SupabaseAuthRepository(
-        client: client,
-        googleAdapter: googleAdapter,
-      ),
-      lockerRepository: SupabaseLockerRepository(client: client),
+      dependencyLoader: () async {
+        await Supabase.initialize(
+          url: AppConfig.supabaseUrl,
+          publishableKey: AppConfig.supabaseAnonKey,
+        );
+        final client = Supabase.instance.client;
+        return (
+          auth: SupabaseAuthRepository(client: client),
+          locker: SupabaseLockerRepository(client: client),
+        );
+      },
       useMockBackend: false,
       restrictSignupToGmail: AppConfig.restrictSignupToGmail,
+      startupMinDelay: const Duration(milliseconds: 900),
     ),
   );
 }

@@ -8,6 +8,7 @@ enum AuthFailureReason {
   weakPassword,
   emailAlreadyUsed,
   googleCanceled,
+  googleFailed,
   emailNotConfirmed,
   networkError,
 }
@@ -31,6 +32,8 @@ abstract class AuthRepository {
   bool get isLockedOut;
   int get lockoutRemainingSeconds;
   int get failedAttempts;
+
+  Future<bool> verifyDatabaseReady() async => true;
 
   Future<AuthSession?> restoreSession();
 
