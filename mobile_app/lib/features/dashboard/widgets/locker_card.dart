@@ -30,6 +30,7 @@ class LockerCard extends StatefulWidget {
 
 class _LockerCardState extends State<LockerCard> {
   bool _localExpired = false;
+  bool _hovered = false;
 
   @override
   void didUpdateWidget(covariant LockerCard oldWidget) {
@@ -48,10 +49,30 @@ class _LockerCardState extends State<LockerCard> {
     final showCardlessPrompt =
         locker.status == LockerVisualStatus.locked && !showActiveOtp;
 
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(AppSpacing.lg),
-        child: Column(
+    return MouseRegion(
+      onEnter: (_) => setState(() => _hovered = true),
+      onExit: (_) => setState(() => _hovered = false),
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 180),
+        curve: Curves.easeOutCubic,
+        decoration: BoxDecoration(
+          color: AppColors.card,
+          borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
+          border: Border.all(
+            color: _hovered ? AppColors.brandBorder : AppColors.border,
+            width: _hovered ? 1.4 : 1.0,
+          ),
+          boxShadow: [
+            BoxShadow(
+              color: AppColors.ink.withValues(alpha: _hovered ? 0.06 : 0.025),
+              blurRadius: _hovered ? 18 : 8,
+              offset: Offset(0, _hovered ? 6 : 2),
+            ),
+          ],
+        ),
+        child: Padding(
+          padding: const EdgeInsets.all(AppSpacing.lg),
+          child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Row(
@@ -152,7 +173,12 @@ class _LockerCardState extends State<LockerCard> {
                               color: Colors.white,
                             ),
                             SizedBox(width: 8),
-                            Text(ThaiCopy.generatePinButton),
+                            Flexible(
+                              child: Text(
+                                ThaiCopy.generatePinButton,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
                           ],
                         ),
                       ),
@@ -197,6 +223,7 @@ class _LockerCardState extends State<LockerCard> {
             ],
           ],
         ),
+      ),
       ),
     );
   }

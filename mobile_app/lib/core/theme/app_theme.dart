@@ -24,14 +24,26 @@ class AppTypography {
   AppTypography._();
 
   static const String fontFamily = 'GoogleSans';
+  static const List<String> fontFamilyFallback = <String>[
+    'Noto Sans Thai',
+    'Sarabun',
+    'Leelawadee UI',
+    'Thonburi',
+    'Tahoma',
+    'sans-serif',
+  ];
 
   static TextStyle tabular(TextStyle base) {
-    return base.copyWith(fontFeatures: const [FontFeature.tabularFigures()]);
+    return base.copyWith(
+      fontFamilyFallback: fontFamilyFallback,
+      fontFeatures: const [FontFeature.tabularFigures()],
+    );
   }
 
   static TextTheme textTheme = const TextTheme(
     headlineMedium: TextStyle(
       fontFamily: fontFamily,
+      fontFamilyFallback: fontFamilyFallback,
       fontSize: 22,
       fontWeight: FontWeight.w700,
       height: 1.32,
@@ -40,6 +52,7 @@ class AppTypography {
     ),
     titleLarge: TextStyle(
       fontFamily: fontFamily,
+      fontFamilyFallback: fontFamilyFallback,
       fontSize: 19,
       fontWeight: FontWeight.w700,
       height: 1.35,
@@ -47,6 +60,7 @@ class AppTypography {
     ),
     titleMedium: TextStyle(
       fontFamily: fontFamily,
+      fontFamilyFallback: fontFamilyFallback,
       fontSize: 16,
       fontWeight: FontWeight.w600,
       height: 1.4,
@@ -54,6 +68,7 @@ class AppTypography {
     ),
     bodyLarge: TextStyle(
       fontFamily: fontFamily,
+      fontFamilyFallback: fontFamilyFallback,
       fontSize: 15,
       fontWeight: FontWeight.w400,
       height: 1.45,
@@ -61,6 +76,7 @@ class AppTypography {
     ),
     bodyMedium: TextStyle(
       fontFamily: fontFamily,
+      fontFamilyFallback: fontFamilyFallback,
       fontSize: 14,
       fontWeight: FontWeight.w400,
       height: 1.45,
@@ -68,6 +84,7 @@ class AppTypography {
     ),
     labelLarge: TextStyle(
       fontFamily: fontFamily,
+      fontFamilyFallback: fontFamilyFallback,
       fontSize: 15,
       fontWeight: FontWeight.w600,
       height: 1.3,
@@ -75,6 +92,7 @@ class AppTypography {
     ),
     labelMedium: TextStyle(
       fontFamily: fontFamily,
+      fontFamilyFallback: fontFamilyFallback,
       fontSize: 13,
       fontWeight: FontWeight.w600,
       height: 1.3,
@@ -149,9 +167,20 @@ class AppTheme {
           ),
           textStyle: const TextStyle(
             fontFamily: AppTypography.fontFamily,
+            fontFamilyFallback: AppTypography.fontFamilyFallback,
             fontSize: 15,
             fontWeight: FontWeight.w600,
           ),
+        ).copyWith(
+          overlayColor: WidgetStateProperty.resolveWith((states) {
+            if (states.contains(WidgetState.hovered)) {
+              return Colors.white.withValues(alpha: 0.08);
+            }
+            if (states.contains(WidgetState.pressed)) {
+              return Colors.black.withValues(alpha: 0.12);
+            }
+            return null;
+          }),
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
@@ -165,9 +194,30 @@ class AppTheme {
           ),
           textStyle: const TextStyle(
             fontFamily: AppTypography.fontFamily,
+            fontFamilyFallback: AppTypography.fontFamilyFallback,
             fontSize: 15,
             fontWeight: FontWeight.w600,
           ),
+        ).copyWith(
+          overlayColor: WidgetStateProperty.resolveWith((states) {
+            if (states.contains(WidgetState.hovered)) {
+              return AppColors.brandSoft.withValues(alpha: 0.65);
+            }
+            return null;
+          }),
+        ),
+      ),
+      snackBarTheme: SnackBarThemeData(
+        behavior: SnackBarBehavior.floating,
+        backgroundColor: AppColors.ink,
+        contentTextStyle: const TextStyle(
+          fontFamily: AppTypography.fontFamily,
+          fontFamilyFallback: AppTypography.fontFamilyFallback,
+          fontSize: 14,
+          color: Colors.white,
+        ),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
         ),
       ),
       sliderTheme: SliderThemeData(

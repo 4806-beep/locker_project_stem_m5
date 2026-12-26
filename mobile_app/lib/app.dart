@@ -5,6 +5,7 @@ import 'core/l10n/thai_copy.dart';
 import 'core/theme/app_colors.dart';
 import 'core/theme/app_theme.dart';
 import 'core/widgets/app_bottom_nav.dart';
+import 'core/widgets/web_workspace_shell.dart';
 import 'data/mock_auth_repository.dart';
 import 'data/mock_locker_repository.dart';
 import 'domain/models/user_profile.dart';
@@ -349,13 +350,13 @@ class _RoleShell extends StatelessWidget {
 
     final safeIndex = currentIndex.clamp(0, pages.length - 1);
 
-    return Scaffold(
-      body: SafeArea(child: pages[safeIndex]),
-      bottomNavigationBar: AppBottomNav(
-        items: navItems,
-        currentIndex: safeIndex,
-        onTap: onTabChanged,
-      ),
+    return WebWorkspaceShell(
+      user: user,
+      items: navItems,
+      currentIndex: safeIndex,
+      onTap: onTabChanged,
+      onSignOut: onSignOut,
+      body: pages[safeIndex],
     );
   }
 }

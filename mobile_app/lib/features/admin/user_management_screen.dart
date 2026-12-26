@@ -139,18 +139,54 @@ class _UserManagementScreenState extends State<UserManagementScreen> {
                       child: Row(
                         children: [
                           Expanded(
-                            child: Text(
-                              'สถานะบัญชี',
-                              style: Theme.of(ctx).textTheme.bodyLarge,
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Text(
+                                  'สถานะบัญชี',
+                                  style: Theme.of(ctx).textTheme.bodyLarge,
+                                ),
+                                Text(
+                                  active ? 'เปิดใช้งาน' : 'ระงับ',
+                                  style: Theme.of(ctx).textTheme.labelMedium?.copyWith(
+                                        color: active
+                                            ? AppColors.brandPressed
+                                            : AppColors.alertPrimary,
+                                      ),
+                                ),
+                              ],
                             ),
                           ),
-                          Text(
-                            active ? 'เปิดใช้งาน' : 'ระงับ',
-                            style: Theme.of(ctx).textTheme.labelLarge?.copyWith(
-                                  color: active
-                                      ? AppColors.brandPressed
-                                      : AppColors.alertPrimary,
+                          AnimatedContainer(
+                            duration: const Duration(milliseconds: 180),
+                            curve: Curves.easeOutCubic,
+                            width: 48,
+                            height: 28,
+                            padding: const EdgeInsets.all(3),
+                            decoration: BoxDecoration(
+                              color: active
+                                  ? AppColors.brand
+                                  : AppColors.alertPrimary.withValues(alpha: 0.35),
+                              borderRadius: BorderRadius.circular(
+                                AppSpacing.radiusPill,
+                              ),
+                            ),
+                            child: AnimatedAlign(
+                              duration: const Duration(milliseconds: 180),
+                              curve: Curves.easeOutCubic,
+                              alignment: active
+                                  ? Alignment.centerRight
+                                  : Alignment.centerLeft,
+                              child: Container(
+                                width: 22,
+                                height: 22,
+                                decoration: const BoxDecoration(
+                                  color: Colors.white,
+                                  shape: BoxShape.circle,
                                 ),
+                              ),
+                            ),
                           ),
                         ],
                       ),

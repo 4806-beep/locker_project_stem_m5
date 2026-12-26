@@ -9,6 +9,7 @@ import '../../core/theme/app_theme.dart';
 import '../../domain/models/user_profile.dart';
 import '../../domain/repositories/auth_repository.dart';
 import 'signup_screen.dart';
+import 'widgets/auth_web_showcase.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({
@@ -280,6 +281,77 @@ class _LoginScreenState extends State<LoginScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final isWide = MediaQuery.sizeOf(context).width >= 960;
+
+    final formContent = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (widget.useMockBackend)
+          Align(
+            alignment: Alignment.centerRight,
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+              decoration: BoxDecoration(
+                color: AppColors.waitSurface,
+                borderRadius: BorderRadius.circular(AppSpacing.radiusPill),
+                border: Border.all(color: AppColors.waitBorder),
+              ),
+              child: Text(
+                ThaiCopy.demoBadge,
+                style: Theme.of(context)
+                    .textTheme
+                    .labelMedium
+                    ?.copyWith(color: AppColors.waitInk),
+              ),
+            ),
+          ),
+        if (!isWide) ...[
+          const SizedBox(height: AppSpacing.sm),
+          const Center(
+            child: ExcludeSemantics(
+              child: SmartLockerAppIcon(size: 72),
+            ),
+          ),
+          const SizedBox(height: AppSpacing.md),
+        ],
+        Text(
+          ThaiCopy.loginTitle,
+          style: Theme.of(context).textTheme.headlineMedium,
+          textAlign: isWide ? TextAlign.left : TextAlign.center,
+        ),
+        if (isWide) ...[
+          const SizedBox(height: 4),
+          Text(
+            'เข้าสู่ระบบด้วยบัญชี Google หรืออีเมลของคุณ',
+            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                  color: AppColors.inkSubtle,
+                ),
+          ),
+        ],
+        const SizedBox(height: AppSpacing.xl),
+        _buildFormCard(context, embedded: isWide),
+        const SizedBox(height: AppSpacing.md),
+        Center(
+          child: TextButton(
+            key: const Key('go_to_signup'),
+            onPressed: _submitting ? null : _openSignUp,
+            style: TextButton.styleFrom(
+              minimumSize: const Size(
+                AppSpacing.minTouchTarget,
+                AppSpacing.minTouchTarget,
+              ),
+              foregroundColor: AppColors.brand,
+            ),
+            child: const Text(ThaiCopy.signUpCtaLink),
+          ),
+        ),
+        if (widget.useMockBackend) ...[
+          const SizedBox(height: AppSpacing.sm),
+          _buildDemoCard(context),
+        ],
+      ],
+    );
+
     return Scaffold(
       body: SafeArea(
         child: Center(
@@ -288,368 +360,352 @@ class _LoginScreenState extends State<LoginScreen> {
               horizontal: AppSpacing.lg,
               vertical: AppSpacing.xl,
             ),
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 400),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  if (widget.useMockBackend)
-                    Align(
-                      alignment: Alignment.centerRight,
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                        decoration: BoxDecoration(
-                          color: AppColors.waitSurface,
-                          borderRadius: BorderRadius.circular(AppSpacing.radiusPill),
-                          border: Border.all(color: AppColors.waitBorder),
-                        ),
-                        child: Text(
-                          ThaiCopy.demoBadge,
-                          style: Theme.of(context)
-                              .textTheme
-                              .labelMedium
-                              ?.copyWith(color: AppColors.waitInk),
-                        ),
+            child: isWide
+                ? ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 920),
+                    child: Container(
+                      decoration: BoxDecoration(
+                        color: AppColors.card,
+                        borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
+                        border: Border.all(color: AppColors.border),
+                        boxShadow: [
+                          BoxShadow(
+                            color: AppColors.ink.withValues(alpha: 0.06),
+                            blurRadius: 28,
+                            offset: const Offset(0, 12),
+                          ),
+                        ],
                       ),
-                    ),
-                  const SizedBox(height: AppSpacing.sm),
-                  const Center(
-                    child: ExcludeSemantics(
-                      child: SmartLockerAppIcon(size: 72),
-                    ),
-                  ),
-                  const SizedBox(height: AppSpacing.md),
-                  Text(
-                    ThaiCopy.loginTitle,
-                    style: Theme.of(context).textTheme.headlineMedium,
-                    textAlign: TextAlign.center,
-                  ),
-                  const SizedBox(height: AppSpacing.xl),
-                  Card(
-                    child: Padding(
-                      padding: const EdgeInsets.all(AppSpacing.xl),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          OutlinedButton(
-                            key: const Key('login_google'),
-                            onPressed: _submitting ? null : _submitGoogle,
-                            style: OutlinedButton.styleFrom(
-                              minimumSize: const Size(
-                                double.infinity,
-                                52,
-                              ),
-                              foregroundColor: AppColors.ink,
-                              side: const BorderSide(color: AppColors.border, width: 1.3),
-                              backgroundColor: AppColors.card,
+                      child: IntrinsicHeight(
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            const Expanded(
+                              flex: 5,
+                              child: AuthWebShowcasePanel(),
                             ),
-                            child: const Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                AppVectorIcon(AppGlyph.googleMark, size: 20),
-                                SizedBox(width: 10),
-                                Flexible(
-                                  child: Text(
-                                    ThaiCopy.continueWithGoogle,
-                                    overflow: TextOverflow.ellipsis,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                          const SizedBox(height: AppSpacing.lg),
-                          Row(
-                            children: [
-                              const Expanded(child: Divider()),
-                              Padding(
-                                padding: const EdgeInsets.symmetric(horizontal: 12),
-                                child: Text(
-                                  'หรือ',
-                                  style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                                        color: AppColors.inkSubtle,
-                                      ),
-                                ),
-                              ),
-                              const Expanded(child: Divider()),
-                            ],
-                          ),
-                          const SizedBox(height: AppSpacing.lg),
-                          TextField(
-                            key: const Key('login_email'),
-                            controller: _emailCtrl,
-                            keyboardType: TextInputType.emailAddress,
-                            textInputAction: TextInputAction.next,
-                            autocorrect: false,
-                            enableSuggestions: false,
-                            decoration: const InputDecoration(
-                              hintText: ThaiCopy.emailLabel,
-                              prefixIcon: SizedBox(
-                                width: 44,
-                                height: 44,
-                                child: Center(
-                                  child: AppVectorIcon(
-                                    AppGlyph.mail,
-                                    size: 19,
-                                    color: AppColors.inkMuted,
-                                    duotone: true,
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
-                          const SizedBox(height: AppSpacing.md),
-                          TextField(
-                            key: const Key('login_password'),
-                            controller: _passCtrl,
-                            obscureText: _obscurePassword,
-                            onSubmitted: (_) => _submitEmail(),
-                            decoration: InputDecoration(
-                              hintText: ThaiCopy.passwordLabel,
-                              prefixIcon: const SizedBox(
-                                width: 44,
-                                height: 44,
-                                child: Center(
-                                  child: AppVectorIcon(
-                                    AppGlyph.lockClosed,
-                                    size: 19,
-                                    color: AppColors.inkMuted,
-                                    duotone: true,
-                                  ),
-                                ),
-                              ),
-                              suffixIcon: Semantics(
-                                button: true,
-                                label: _obscurePassword ? 'แสดงรหัสผ่าน' : 'ซ่อนรหัสผ่าน',
-                                child: InkWell(
-                                  onTap: () => setState(
-                                    () => _obscurePassword = !_obscurePassword,
-                                  ),
-                                  child: SizedBox(
-                                    width: AppSpacing.minTouchTarget,
-                                    height: AppSpacing.minTouchTarget,
-                                    child: Center(
-                                      child: AppVectorIcon(
-                                        _obscurePassword ? AppGlyph.eye : AppGlyph.eyeOff,
-                                        size: 20,
-                                        color: AppColors.inkMuted,
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
-                          const SizedBox(height: AppSpacing.xs),
-                          Wrap(
-                            alignment: WrapAlignment.spaceBetween,
-                            crossAxisAlignment: WrapCrossAlignment.center,
-                            spacing: 8,
-                            children: [
-                              InkWell(
-                                borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
-                                onTap: () => setState(() => _rememberMe = !_rememberMe),
-                                child: ConstrainedBox(
-                                  constraints: const BoxConstraints(
-                                    minHeight: AppSpacing.minTouchTarget,
-                                  ),
-                                  child: Row(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      Container(
-                                        width: 20,
-                                        height: 20,
-                                        decoration: BoxDecoration(
-                                          color: _rememberMe ? AppColors.brand : Colors.white,
-                                          borderRadius: BorderRadius.circular(6),
-                                          border: Border.all(
-                                            color: _rememberMe
-                                                ? AppColors.brand
-                                                : AppColors.border,
-                                            width: 1.6,
-                                          ),
-                                        ),
-                                        alignment: Alignment.center,
-                                        child: _rememberMe
-                                            ? const AppVectorIcon(
-                                                AppGlyph.check,
-                                                size: 13,
-                                                color: Colors.white,
-                                                strokeWidth: 2.5,
-                                              )
-                                            : null,
-                                      ),
-                                      const SizedBox(width: 8),
-                                      Text(
-                                        ThaiCopy.rememberMeLabel,
-                                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                                              color: AppColors.ink,
-                                            ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ),
-                              TextButton(
-                                key: const Key('login_forgot_password'),
-                                onPressed: _showForgotPasswordDialog,
-                                style: TextButton.styleFrom(
-                                  minimumSize: const Size(
-                                    AppSpacing.minTouchTarget,
-                                    AppSpacing.minTouchTarget,
-                                  ),
-                                  padding: const EdgeInsets.symmetric(horizontal: 6),
-                                  foregroundColor: AppColors.brand,
-                                ),
-                                child: const Text(ThaiCopy.forgotPassword),
-                              ),
-                            ],
-                          ),
-                          if (_errorText != null) ...[
-                            const SizedBox(height: AppSpacing.sm),
-                            Container(
-                              padding: const EdgeInsets.all(AppSpacing.md),
-                              decoration: BoxDecoration(
-                                color: AppColors.alertSurface,
-                                borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
-                                border: Border.all(color: AppColors.alertBorder),
-                              ),
-                              child: Row(
-                                children: [
-                                  const AppVectorIcon(
-                                    AppGlyph.alertTriangle,
-                                    size: 18,
-                                    color: AppColors.alertPrimary,
-                                  ),
-                                  const SizedBox(width: 8),
-                                  Expanded(
-                                    child: Text(
-                                      _lockoutSec > 0
-                                          ? '${ThaiCopy.loginLockedOut} ($_lockoutSec วิ)'
-                                          : _errorText!,
-                                      style: AppTypography.tabular(
-                                        Theme.of(context)
-                                            .textTheme
-                                            .bodyMedium!
-                                            .copyWith(color: AppColors.alertInk),
-                                      ),
-                                    ),
-                                  ),
-                                ],
+                            Expanded(
+                              flex: 6,
+                              child: Padding(
+                                padding: const EdgeInsets.all(32),
+                                child: formContent,
                               ),
                             ),
                           ],
-                          const SizedBox(height: AppSpacing.md),
-                          FilledButton(
-                            key: const Key('login_submit'),
-                            onPressed: _submitting ? null : _submitEmail,
-                            style: FilledButton.styleFrom(
-                              minimumSize: const Size(
-                                double.infinity,
-                                AppSpacing.primaryCtaHeight,
-                              ),
-                            ),
-                            child: Text(_submitting ? 'กำลังตรวจสอบ...' : ThaiCopy.loginButton),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: AppSpacing.md),
-                  Center(
-                    child: TextButton(
-                      key: const Key('go_to_signup'),
-                      onPressed: _submitting ? null : _openSignUp,
-                      style: TextButton.styleFrom(
-                        minimumSize: const Size(
-                          AppSpacing.minTouchTarget,
-                          AppSpacing.minTouchTarget,
                         ),
-                        foregroundColor: AppColors.brand,
                       ),
-                      child: const Text(ThaiCopy.signUpCtaLink),
                     ),
+                  )
+                : ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 400),
+                    child: formContent,
                   ),
-                  if (widget.useMockBackend) ...[
-                    const SizedBox(height: AppSpacing.sm),
-                    Card(
-                      child: Column(
-                        children: [
-                          InkWell(
-                            borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
-                            onTap: () => setState(() => _showDemoChips = !_showDemoChips),
-                            child: ConstrainedBox(
-                              constraints: const BoxConstraints(
-                                minHeight: AppSpacing.minTouchTarget,
-                              ),
-                              child: Padding(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: AppSpacing.lg,
-                                  vertical: AppSpacing.sm,
-                                ),
-                                child: Row(
-                                  children: [
-                                    Expanded(
-                                      child: Text(
-                                        'บัญชี${ThaiCopy.demoBadge}',
-                                        style: Theme.of(context).textTheme.labelLarge,
-                                      ),
-                                    ),
-                                    AppVectorIcon(
-                                      _showDemoChips
-                                          ? AppGlyph.back
-                                          : AppGlyph.chevronRight,
-                                      size: 18,
-                                      color: AppColors.inkMuted,
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ),
-                          ),
-                          if (_showDemoChips)
-                            Padding(
-                              padding: const EdgeInsets.fromLTRB(
-                                AppSpacing.lg,
-                                0,
-                                AppSpacing.lg,
-                                AppSpacing.md,
-                              ),
-                              child: Wrap(
-                                spacing: 8,
-                                runSpacing: 8,
-                                children: [
-                                  OutlinedButton(
-                                    onPressed: () =>
-                                        _fillDemo('locker1@gmail.com', 'demo1234'),
-                                    child: const Text('ตู้ที่ 1'),
-                                  ),
-                                  OutlinedButton(
-                                    onPressed: () =>
-                                        _fillDemo('locker2@gmail.com', 'demo1234'),
-                                    child: const Text('ตู้ที่ 2'),
-                                  ),
-                                  OutlinedButton(
-                                    onPressed: () =>
-                                        _fillDemo('admin@gmail.com', 'admin1234'),
-                                    child: const Text('ผู้ดูแล'),
-                                  ),
-                                  OutlinedButton(
-                                    onPressed: () =>
-                                        _fillDemo('newuser@gmail.com', 'demo1234'),
-                                    child: const Text('ผู้ใช้ใหม่'),
-                                  ),
-                                ],
-                              ),
-                            ),
-                        ],
-                      ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildFormCard(BuildContext context, {required bool embedded}) {
+    final fields = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        OutlinedButton(
+          key: const Key('login_google'),
+          onPressed: _submitting ? null : _submitGoogle,
+          style: OutlinedButton.styleFrom(
+            minimumSize: const Size(
+              double.infinity,
+              52,
+            ),
+            foregroundColor: AppColors.ink,
+            side: const BorderSide(color: AppColors.border, width: 1.3),
+            backgroundColor: AppColors.card,
+          ),
+          child: const Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              AppVectorIcon(AppGlyph.googleMark, size: 20),
+              SizedBox(width: 10),
+              Flexible(
+                child: Text(
+                  ThaiCopy.continueWithGoogle,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: AppSpacing.lg),
+        Row(
+          children: [
+            const Expanded(child: Divider()),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 12),
+              child: Text(
+                'หรือ',
+                style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                      color: AppColors.inkSubtle,
                     ),
-                  ],
-                ],
+              ),
+            ),
+            const Expanded(child: Divider()),
+          ],
+        ),
+        const SizedBox(height: AppSpacing.lg),
+        TextField(
+          key: const Key('login_email'),
+          controller: _emailCtrl,
+          keyboardType: TextInputType.emailAddress,
+          textInputAction: TextInputAction.next,
+          autocorrect: false,
+          enableSuggestions: false,
+          decoration: const InputDecoration(
+            hintText: ThaiCopy.emailLabel,
+            prefixIcon: SizedBox(
+              width: 44,
+              height: 44,
+              child: Center(
+                child: AppVectorIcon(
+                  AppGlyph.mail,
+                  size: 19,
+                  color: AppColors.inkMuted,
+                  duotone: true,
+                ),
               ),
             ),
           ),
         ),
+        const SizedBox(height: AppSpacing.md),
+        TextField(
+          key: const Key('login_password'),
+          controller: _passCtrl,
+          obscureText: _obscurePassword,
+          onSubmitted: (_) => _submitEmail(),
+          decoration: InputDecoration(
+            hintText: ThaiCopy.passwordLabel,
+            prefixIcon: const SizedBox(
+              width: 44,
+              height: 44,
+              child: Center(
+                child: AppVectorIcon(
+                  AppGlyph.lockClosed,
+                  size: 19,
+                  color: AppColors.inkMuted,
+                  duotone: true,
+                ),
+              ),
+            ),
+            suffixIcon: Semantics(
+              button: true,
+              label: _obscurePassword ? 'แสดงรหัสผ่าน' : 'ซ่อนรหัสผ่าน',
+              child: InkWell(
+                onTap: () => setState(
+                  () => _obscurePassword = !_obscurePassword,
+                ),
+                child: SizedBox(
+                  width: AppSpacing.minTouchTarget,
+                  height: AppSpacing.minTouchTarget,
+                  child: Center(
+                    child: AppVectorIcon(
+                      _obscurePassword ? AppGlyph.eye : AppGlyph.eyeOff,
+                      size: 20,
+                      color: AppColors.inkMuted,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(height: AppSpacing.xs),
+        Wrap(
+          alignment: WrapAlignment.spaceBetween,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          spacing: 8,
+          children: [
+            InkWell(
+              borderRadius: BorderRadius.circular(AppSpacing.radiusSm),
+              onTap: () => setState(() => _rememberMe = !_rememberMe),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(
+                  minHeight: AppSpacing.minTouchTarget,
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Container(
+                      width: 20,
+                      height: 20,
+                      decoration: BoxDecoration(
+                        color: _rememberMe ? AppColors.brand : Colors.white,
+                        borderRadius: BorderRadius.circular(6),
+                        border: Border.all(
+                          color:
+                              _rememberMe ? AppColors.brand : AppColors.border,
+                          width: 1.6,
+                        ),
+                      ),
+                      alignment: Alignment.center,
+                      child: _rememberMe
+                          ? const AppVectorIcon(
+                              AppGlyph.check,
+                              size: 13,
+                              color: Colors.white,
+                              strokeWidth: 2.5,
+                            )
+                          : null,
+                    ),
+                    const SizedBox(width: 8),
+                    Text(
+                      ThaiCopy.rememberMeLabel,
+                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                            color: AppColors.ink,
+                          ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            TextButton(
+              key: const Key('login_forgot_password'),
+              onPressed: _showForgotPasswordDialog,
+              style: TextButton.styleFrom(
+                minimumSize: const Size(
+                  AppSpacing.minTouchTarget,
+                  AppSpacing.minTouchTarget,
+                ),
+                padding: const EdgeInsets.symmetric(horizontal: 6),
+                foregroundColor: AppColors.brand,
+              ),
+              child: const Text(ThaiCopy.forgotPassword),
+            ),
+          ],
+        ),
+        if (_errorText != null) ...[
+          const SizedBox(height: AppSpacing.sm),
+          Container(
+            padding: const EdgeInsets.all(AppSpacing.md),
+            decoration: BoxDecoration(
+              color: AppColors.alertSurface,
+              borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
+              border: Border.all(color: AppColors.alertBorder),
+            ),
+            child: Row(
+              children: [
+                const AppVectorIcon(
+                  AppGlyph.alertTriangle,
+                  size: 18,
+                  color: AppColors.alertPrimary,
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    _lockoutSec > 0
+                        ? '${ThaiCopy.loginLockedOut} ($_lockoutSec วิ)'
+                        : _errorText!,
+                    style: AppTypography.tabular(
+                      Theme.of(context)
+                          .textTheme
+                          .bodyMedium!
+                          .copyWith(color: AppColors.alertInk),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+        const SizedBox(height: AppSpacing.md),
+        FilledButton(
+          key: const Key('login_submit'),
+          onPressed: _submitting ? null : _submitEmail,
+          style: FilledButton.styleFrom(
+            minimumSize: const Size(
+              double.infinity,
+              AppSpacing.primaryCtaHeight,
+            ),
+          ),
+          child: Text(_submitting ? 'กำลังตรวจสอบ...' : ThaiCopy.loginButton),
+        ),
+      ],
+    );
+
+    if (embedded) return fields;
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(AppSpacing.xl),
+        child: fields,
+      ),
+    );
+  }
+
+  Widget _buildDemoCard(BuildContext context) {
+    return Card(
+      child: Column(
+        children: [
+          InkWell(
+            borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
+            onTap: () => setState(() => _showDemoChips = !_showDemoChips),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(
+                minHeight: AppSpacing.minTouchTarget,
+              ),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppSpacing.lg,
+                  vertical: AppSpacing.sm,
+                ),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        'บัญชี${ThaiCopy.demoBadge}',
+                        style: Theme.of(context).textTheme.labelLarge,
+                      ),
+                    ),
+                    AppVectorIcon(
+                      _showDemoChips ? AppGlyph.back : AppGlyph.chevronRight,
+                      size: 18,
+                      color: AppColors.inkMuted,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          if (_showDemoChips)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(
+                AppSpacing.lg,
+                0,
+                AppSpacing.lg,
+                AppSpacing.md,
+              ),
+              child: Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  OutlinedButton(
+                    onPressed: () => _fillDemo('locker1@gmail.com', 'demo1234'),
+                    child: const Text('ตู้ที่ 1'),
+                  ),
+                  OutlinedButton(
+                    onPressed: () => _fillDemo('locker2@gmail.com', 'demo1234'),
+                    child: const Text('ตู้ที่ 2'),
+                  ),
+                  OutlinedButton(
+                    onPressed: () => _fillDemo('admin@gmail.com', 'admin1234'),
+                    child: const Text('ผู้ดูแล'),
+                  ),
+                  OutlinedButton(
+                    onPressed: () => _fillDemo('newuser@gmail.com', 'demo1234'),
+                    child: const Text('ผู้ใช้ใหม่'),
+                  ),
+                ],
+              ),
+            ),
+        ],
       ),
     );
   }

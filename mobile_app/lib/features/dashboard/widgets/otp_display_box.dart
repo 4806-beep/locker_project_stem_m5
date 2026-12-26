@@ -230,6 +230,20 @@ class _OtpDisplayBoxState extends State<OtpDisplayBox> {
                 ),
             ],
           ),
+          if (_ttlSeconds != null && !expired) ...[
+            const SizedBox(height: 8),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(AppSpacing.radiusPill),
+              child: LinearProgressIndicator(
+                value: (_ttlSeconds! / 60).clamp(0.0, 1.0),
+                minHeight: 4,
+                backgroundColor: AppColors.border,
+                valueColor: AlwaysStoppedAnimation<Color>(
+                  _ttlSeconds! <= 15 ? AppColors.waitPrimary : AppColors.brand,
+                ),
+              ),
+            ),
+          ],
           if (_revealed) ...[
             const SizedBox(height: 4),
             Text(

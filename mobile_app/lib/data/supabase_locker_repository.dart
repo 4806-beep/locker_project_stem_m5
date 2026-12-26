@@ -21,6 +21,11 @@ class SupabaseLockerRepository implements LockerRepository {
   @visibleForTesting
   final Future<List<Map<String, dynamic>>> Function()? fetchPresenceOverride;
   final List<RealtimeChannel> _channels = <RealtimeChannel>[];
+  final Map<String, NotificationPrefs> _prefsByUser =
+      <String, NotificationPrefs>{};
+  final StreamController<({String userId, NotificationPrefs prefs})>
+      _prefsUpdates =
+      StreamController<({String userId, NotificationPrefs prefs})>.broadcast();
 
   static const Duration _commandTimeout = Duration(seconds: 15);
 
@@ -295,6 +300,7 @@ class SupabaseLockerRepository implements LockerRepository {
   Stream<NotificationPrefs> watchPrefs(UserProfile user) {
     late final StreamController<NotificationPrefs> controller;
     RealtimeChannel? channel;
+    StreamSubscription<({String userId, NotificationPrefs prefs})>? localSub;
 
     Future<void> fetchAndEmit() async {
       if (controller.isClosed) return;
@@ -306,25 +312,35 @@ class SupabaseLockerRepository implements LockerRepository {
             .maybeSingle();
 
         final prefs = row == null
-            ? const NotificationPrefs()
+            ? (_prefsByUser[user.id] ?? const NotificationPrefs())
             : NotificationPrefs(
                 pushEnabled: (row['push_enabled'] as bool?) ?? true,
                 tamperAlerts: (row['tamper_alerts'] as bool?) ?? true,
                 showOtpOnLockScreen:
                     (row['show_otp_on_lock_screen'] as bool?) ?? false,
               );
+        _prefsByUser[user.id] = prefs;
         if (!controller.isClosed) {
           controller.add(prefs);
         }
       } catch (_) {
         if (!controller.isClosed) {
-          controller.add(const NotificationPrefs());
+          controller.add(_prefsByUser[user.id] ?? const NotificationPrefs());
         }
       }
     }
 
     controller = StreamController<NotificationPrefs>(
       onListen: () {
+        final cached = _prefsByUser[user.id];
+        if (cached != null) {
+          controller.add(cached);
+        }
+        localSub = _prefsUpdates.stream.listen((event) {
+          if (event.userId == user.id && !controller.isClosed) {
+            controller.add(event.prefs);
+          }
+        });
         fetchAndEmit();
         channel = _client
             .channel('prefs_watch_${user.id}')
@@ -338,6 +354,7 @@ class SupabaseLockerRepository implements LockerRepository {
         _channels.add(channel!);
       },
       onCancel: () {
+        localSub?.cancel();
         if (channel != null) {
           _client.removeChannel(channel!);
           _channels.remove(channel);
@@ -491,13 +508,26 @@ class SupabaseLockerRepository implements LockerRepository {
 
   @override
   Future<void> updatePrefs(UserProfile user, NotificationPrefs prefs) async {
-    await _client.from('notification_preferences').upsert(<String, dynamic>{
-      'user_id': user.id,
-      'push_enabled': prefs.pushEnabled,
-      'tamper_alerts': prefs.tamperAlerts,
-      'show_otp_on_lock_screen': prefs.showOtpOnLockScreen,
-      'updated_at': DateTime.now().toUtc().toIso8601String(),
-    }, onConflict: 'user_id');
+    final previous = _prefsByUser[user.id] ?? const NotificationPrefs();
+    _prefsByUser[user.id] = prefs;
+    if (!_prefsUpdates.isClosed) {
+      _prefsUpdates.add((userId: user.id, prefs: prefs));
+    }
+    try {
+      await _client.from('notification_preferences').upsert(<String, dynamic>{
+        'user_id': user.id,
+        'push_enabled': prefs.pushEnabled,
+        'tamper_alerts': prefs.tamperAlerts,
+        'show_otp_on_lock_screen': prefs.showOtpOnLockScreen,
+        'updated_at': DateTime.now().toUtc().toIso8601String(),
+      }, onConflict: 'user_id');
+    } catch (_) {
+      _prefsByUser[user.id] = previous;
+      if (!_prefsUpdates.isClosed) {
+        _prefsUpdates.add((userId: user.id, prefs: previous));
+      }
+      rethrow;
+    }
   }
 
   @override
@@ -591,5 +621,6 @@ class SupabaseLockerRepository implements LockerRepository {
       _client.removeChannel(ch);
     }
     _channels.clear();
+    _prefsByUser.clear();
   }
 }

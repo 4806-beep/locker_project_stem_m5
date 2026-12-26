@@ -166,29 +166,52 @@ class _AdminScreenState extends State<AdminScreen> {
                 ),
               ),
               const SizedBox(height: AppSpacing.md),
-              _AdminNavCard(
-                key: const Key('admin_open_user_mgmt'),
-                glyph: AppGlyph.users,
-                title: ThaiCopy.userMgmtTitle,
-                onTap: () {
-                  Navigator.of(context).push(
-                    MaterialPageRoute<void>(
-                      builder: (_) =>
-                          UserManagementScreen(repository: widget.repository),
-                    ),
+              LayoutBuilder(
+                builder: (context, constraints) {
+                  final userCard = _AdminNavCard(
+                    key: const Key('admin_open_user_mgmt'),
+                    glyph: AppGlyph.users,
+                    title: ThaiCopy.userMgmtTitle,
+                    subtitle: 'กำหนดสิทธิ์และตู้ล็อกเกอร์ให้สมาชิก',
+                    onTap: () {
+                      Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) =>
+                              UserManagementScreen(repository: widget.repository),
+                        ),
+                      );
+                    },
                   );
-                },
-              ),
-              const SizedBox(height: AppSpacing.md),
-              _AdminNavCard(
-                key: const Key('admin_open_servo_tuning'),
-                glyph: AppGlyph.wrench,
-                title: ThaiCopy.servoTuningTitle,
-                onTap: () {
-                  Navigator.of(context).push(
-                    MaterialPageRoute<void>(
-                      builder: (_) => ServoTuningScreen(repository: widget.repository),
-                    ),
+                  final servoCard = _AdminNavCard(
+                    key: const Key('admin_open_servo_tuning'),
+                    glyph: AppGlyph.wrench,
+                    title: ThaiCopy.servoTuningTitle,
+                    subtitle: 'ทดสอบแรงบิดและช่วงเวลาการทำงานของเซอร์โว',
+                    onTap: () {
+                      Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) =>
+                              ServoTuningScreen(repository: widget.repository),
+                        ),
+                      );
+                    },
+                  );
+                  if (constraints.maxWidth >= 640) {
+                    return Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(child: userCard),
+                        const SizedBox(width: AppSpacing.md),
+                        Expanded(child: servoCard),
+                      ],
+                    );
+                  }
+                  return Column(
+                    children: [
+                      userCard,
+                      const SizedBox(height: AppSpacing.md),
+                      servoCard,
+                    ],
                   );
                 },
               ),
@@ -205,21 +228,25 @@ class _AdminNavCard extends StatelessWidget {
     super.key,
     required this.glyph,
     required this.title,
+    this.subtitle,
     required this.onTap,
   });
 
   final AppGlyph glyph;
   final String title;
+  final String? subtitle;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     return Card(
+      clipBehavior: Clip.antiAlias,
       child: InkWell(
         borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
+        hoverColor: AppColors.brandSoft.withValues(alpha: 0.45),
         onTap: onTap,
         child: ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: 68),
+          constraints: const BoxConstraints(minHeight: 74),
           child: Padding(
             padding: const EdgeInsets.symmetric(
               horizontal: AppSpacing.lg,
@@ -245,9 +272,28 @@ class _AdminNavCard extends StatelessWidget {
                 ),
                 const SizedBox(width: AppSpacing.md),
                 Expanded(
-                  child: Text(
-                    title,
-                    style: Theme.of(context).textTheme.titleMedium,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        title,
+                        style: Theme.of(context).textTheme.titleMedium,
+                      ),
+                      if (subtitle != null && subtitle!.isNotEmpty) ...[
+                        const SizedBox(height: 2),
+                        Text(
+                          subtitle!,
+                          style:
+                              Theme.of(context).textTheme.labelMedium?.copyWith(
+                                    color: AppColors.inkSubtle,
+                                    fontWeight: FontWeight.w400,
+                                  ),
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ],
+                    ],
                   ),
                 ),
                 const AppVectorIcon(

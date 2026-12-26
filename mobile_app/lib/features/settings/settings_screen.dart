@@ -29,6 +29,9 @@ class SettingsScreen extends StatefulWidget {
 
 class _SettingsScreenState extends State<SettingsScreen> {
   late Stream<NotificationPrefs> _prefsStream;
+  NotificationPrefs? _optimisticPrefs;
+  NotificationPrefs? _lastStreamPrefs;
+  int _pendingUpdateSeq = 0;
 
   @override
   void initState() {
@@ -42,14 +45,24 @@ class _SettingsScreenState extends State<SettingsScreen> {
     if (oldWidget.user.id != widget.user.id ||
         oldWidget.repository != widget.repository) {
       _prefsStream = widget.repository.watchPrefs(widget.user);
+      _optimisticPrefs = null;
+      _lastStreamPrefs = null;
     }
   }
 
-  Future<void> _updatePrefs(NotificationPrefs next) async {
+  Future<void> _updatePrefs(
+    NotificationPrefs current,
+    NotificationPrefs next,
+  ) async {
+    final seq = ++_pendingUpdateSeq;
+    setState(() => _optimisticPrefs = next);
     try {
       await widget.repository.updatePrefs(widget.user, next);
     } catch (_) {
       if (!mounted) return;
+      if (_pendingUpdateSeq == seq) {
+        setState(() => _optimisticPrefs = current);
+      }
       ScaffoldMessenger.maybeOf(context)?.showSnackBar(
         const SnackBar(content: Text('บันทึกการตั้งค่าไม่สำเร็จ')),
       );
@@ -76,7 +89,15 @@ class _SettingsScreenState extends State<SettingsScreen> {
     return StreamBuilder<NotificationPrefs>(
       stream: _prefsStream,
       builder: (context, snapshot) {
-        final prefs = snapshot.data ?? const NotificationPrefs();
+        final streamPrefs = snapshot.data;
+        if (streamPrefs != null && streamPrefs != _lastStreamPrefs) {
+          _lastStreamPrefs = streamPrefs;
+          if (_optimisticPrefs == streamPrefs) {
+            _optimisticPrefs = null;
+          }
+        }
+        final prefs =
+            _optimisticPrefs ?? streamPrefs ?? const NotificationPrefs();
         return Column(
           children: [
             const AppHeader(title: ThaiCopy.navSettings),
@@ -165,20 +186,27 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   ),
                   const SizedBox(height: AppSpacing.sm),
                   Card(
+                    clipBehavior: Clip.antiAlias,
                     child: Column(
                       children: [
                         AppToggleRow(
+                          key: const Key('toggle_push_enabled'),
                           title: ThaiCopy.notifPushToggle,
                           value: prefs.pushEnabled,
-                          onChanged: (v) =>
-                              _updatePrefs(prefs.copyWith(pushEnabled: v)),
+                          onChanged: (v) => _updatePrefs(
+                            prefs,
+                            prefs.copyWith(pushEnabled: v),
+                          ),
                         ),
                         const Divider(height: 1),
                         AppToggleRow(
+                          key: const Key('toggle_tamper_alerts'),
                           title: ThaiCopy.notifTamperToggle,
                           value: prefs.tamperAlerts,
-                          onChanged: (v) =>
-                              _updatePrefs(prefs.copyWith(tamperAlerts: v)),
+                          onChanged: (v) => _updatePrefs(
+                            prefs,
+                            prefs.copyWith(tamperAlerts: v),
+                          ),
                         ),
                         const Divider(height: 1),
                         AppToggleRow(
@@ -189,6 +217,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                               : ThaiCopy.notifOtpPrivacyPreview,
                           value: prefs.showOtpOnLockScreen,
                           onChanged: (v) => _updatePrefs(
+                            prefs,
                             prefs.copyWith(showOtpOnLockScreen: v),
                           ),
                         ),

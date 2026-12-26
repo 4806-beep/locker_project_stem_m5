@@ -7,6 +7,7 @@ import '../../core/theme/app_theme.dart';
 import '../../core/widgets/app_header.dart';
 import '../../domain/models/user_profile.dart';
 import '../../domain/repositories/auth_repository.dart';
+import 'widgets/auth_web_showcase.dart';
 
 class SignUpScreen extends StatefulWidget {
   const SignUpScreen({
@@ -133,6 +134,8 @@ class _SignUpScreenState extends State<SignUpScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final isWide = MediaQuery.sizeOf(context).width >= 960;
+
     return Scaffold(
       body: SafeArea(
         child: Column(
@@ -142,51 +145,108 @@ class _SignUpScreenState extends State<SignUpScreen> {
               child: SingleChildScrollView(
                 padding: const EdgeInsets.all(AppSpacing.lg),
                 child: Center(
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 400),
-                    child: _emailSent
-                        ? Card(
-                            child: Padding(
-                              padding: const EdgeInsets.all(AppSpacing.xl),
-                              child: Column(
+                  child: isWide && !_emailSent
+                      ? ConstrainedBox(
+                          constraints: const BoxConstraints(maxWidth: 920),
+                          child: Container(
+                            decoration: BoxDecoration(
+                              color: AppColors.card,
+                              borderRadius:
+                                  BorderRadius.circular(AppSpacing.radiusLg),
+                              border: Border.all(color: AppColors.border),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: AppColors.ink.withValues(alpha: 0.06),
+                                  blurRadius: 28,
+                                  offset: const Offset(0, 12),
+                                ),
+                              ],
+                            ),
+                            child: IntrinsicHeight(
+                              child: Row(
                                 crossAxisAlignment: CrossAxisAlignment.stretch,
                                 children: [
-                                  const Center(
-                                    child: KubaiEmblemBadge(
-                                      glyph: AppGlyph.mail,
-                                      size: 60,
-                                      iconSize: 28,
-                                      tinted: true,
+                                  const Expanded(
+                                    flex: 5,
+                                    child: AuthWebShowcasePanel(),
+                                  ),
+                                  Expanded(
+                                    flex: 6,
+                                    child: Padding(
+                                      padding: const EdgeInsets.all(32),
+                                      child: _buildSignUpFields(context),
                                     ),
-                                  ),
-                                  const SizedBox(height: AppSpacing.lg),
-                                  Text(
-                                    ThaiCopy.signUpEmailSentTitle,
-                                    style: Theme.of(context).textTheme.titleLarge,
-                                    textAlign: TextAlign.center,
-                                  ),
-                                  const SizedBox(height: AppSpacing.xs),
-                                  Text(
-                                    ThaiCopy.signUpEmailSentBody,
-                                    style: Theme.of(context).textTheme.bodyMedium,
-                                    textAlign: TextAlign.center,
-                                  ),
-                                  const SizedBox(height: AppSpacing.xl),
-                                  FilledButton(
-                                    key: const Key('signup_back_to_login'),
-                                    onPressed: () => Navigator.of(context).pop(),
-                                    child: const Text(ThaiCopy.backToLogin),
                                   ),
                                 ],
                               ),
                             ),
-                          )
-                        : Card(
-                            child: Padding(
-                              padding: const EdgeInsets.all(AppSpacing.xl),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.stretch,
-                                children: [
+                          ),
+                        )
+                      : ConstrainedBox(
+                          constraints: const BoxConstraints(maxWidth: 400),
+                          child: _emailSent
+                              ? Card(
+                                  child: Padding(
+                                    padding: const EdgeInsets.all(AppSpacing.xl),
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.stretch,
+                                      children: [
+                                        const Center(
+                                          child: KubaiEmblemBadge(
+                                            glyph: AppGlyph.mail,
+                                            size: 60,
+                                            iconSize: 28,
+                                            tinted: true,
+                                          ),
+                                        ),
+                                        const SizedBox(height: AppSpacing.lg),
+                                        Text(
+                                          ThaiCopy.signUpEmailSentTitle,
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .titleLarge,
+                                          textAlign: TextAlign.center,
+                                        ),
+                                        const SizedBox(height: AppSpacing.xs),
+                                        Text(
+                                          ThaiCopy.signUpEmailSentBody,
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .bodyMedium,
+                                          textAlign: TextAlign.center,
+                                        ),
+                                        const SizedBox(height: AppSpacing.xl),
+                                        FilledButton(
+                                          key: const Key('signup_back_to_login'),
+                                          onPressed: () =>
+                                              Navigator.of(context).pop(),
+                                          child: const Text(ThaiCopy.backToLogin),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                )
+                              : Card(
+                                  child: Padding(
+                                    padding: const EdgeInsets.all(AppSpacing.xl),
+                                    child: _buildSignUpFields(context),
+                                  ),
+                                ),
+                        ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildSignUpFields(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
                                   OutlinedButton(
                                     key: const Key('signup_google'),
                                     onPressed: _submitting ? null : _signUpGoogle,
@@ -366,30 +426,20 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                     ),
                                   ],
                                   const SizedBox(height: AppSpacing.lg),
-                                  FilledButton(
-                                    key: const Key('signup_submit'),
-                                    onPressed: _submitting ? null : _signUpEmail,
-                                    style: FilledButton.styleFrom(
-                                      minimumSize: const Size(
-                                        double.infinity,
-                                        AppSpacing.primaryCtaHeight,
-                                      ),
-                                    ),
-                                    child: Text(
-                                      _submitting ? 'กำลังสมัคร...' : ThaiCopy.signUpButton,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                  ),
-                ),
-              ),
+        FilledButton(
+          key: const Key('signup_submit'),
+          onPressed: _submitting ? null : _signUpEmail,
+          style: FilledButton.styleFrom(
+            minimumSize: const Size(
+              double.infinity,
+              AppSpacing.primaryCtaHeight,
             ),
-          ],
+          ),
+          child: Text(
+            _submitting ? 'กำลังสมัคร...' : ThaiCopy.signUpButton,
+          ),
         ),
-      ),
+      ],
     );
   }
 }
