@@ -11,6 +11,15 @@ jobs:
   analyze_test_android:
     name: Analyze, Test & Android APK
     runs-on: ubuntu-latest
+    env:
+      ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+      ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+      ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+      ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+      GOOGLE_WEB_CLIENT_ID: ${{ secrets.GOOGLE_WEB_CLIENT_ID }}
+      GOOGLE_IOS_CLIENT_ID: ${{ secrets.GOOGLE_IOS_CLIENT_ID }}
     defaults:
       run:
         working-directory: mobile_app
@@ -37,12 +46,7 @@ jobs:
           flutter test --reporter expanded
 
       - name: Decode optional Android release keystore
-        if: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
-        env:
-          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
-          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
-          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        if: ${{ env.ANDROID_KEYSTORE_BASE64 != '' }}
         run: |
           echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > android/app/upload-keystore.jks
           cat <<EOF > android/key.properties
@@ -53,12 +57,7 @@ jobs:
           EOF
 
       - name: Build Release APK (when Supabase secrets configured)
-        if: ${{ secrets.SUPABASE_URL != '' && secrets.SUPABASE_ANON_KEY != '' }}
-        env:
-          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
-          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
-          GOOGLE_WEB_CLIENT_ID: ${{ secrets.GOOGLE_WEB_CLIENT_ID }}
-          GOOGLE_IOS_CLIENT_ID: ${{ secrets.GOOGLE_IOS_CLIENT_ID }}
+        if: ${{ env.SUPABASE_URL != '' && env.SUPABASE_ANON_KEY != '' }}
         run: |
           cat <<EOF > dart_defines.json
           {
@@ -73,7 +72,7 @@ jobs:
           flutter build apk --release --dart-define-from-file=dart_defines.json
 
       - name: Build Debug APK verification fallback (no release secrets)
-        if: ${{ secrets.SUPABASE_URL == '' }}
+        if: ${{ env.SUPABASE_URL == '' }}
         run: flutter build apk --debug --dart-define=USE_MOCK=true
 
       - name: Upload Android APK artifact
@@ -86,6 +85,12 @@ jobs:
     name: iOS Build (.ipa on macOS)
     runs-on: macos-latest
     needs: analyze_test_android
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+      GOOGLE_WEB_CLIENT_ID: ${{ secrets.GOOGLE_WEB_CLIENT_ID }}
+      GOOGLE_IOS_CLIENT_ID: ${{ secrets.GOOGLE_IOS_CLIENT_ID }}
+      REVERSED_IOS_CLIENT_ID: ${{ secrets.REVERSED_IOS_CLIENT_ID }}
     defaults:
       run:
         working-directory: mobile_app
@@ -106,9 +111,7 @@ jobs:
           pod install --repo-update
 
       - name: Patch Info.plist URL scheme when REVERSED_IOS_CLIENT_ID provided
-        if: ${{ secrets.REVERSED_IOS_CLIENT_ID != '' }}
-        env:
-          REVERSED_IOS_CLIENT_ID: ${{ secrets.REVERSED_IOS_CLIENT_ID }}
+        if: ${{ env.REVERSED_IOS_CLIENT_ID != '' }}
         run: |
           python3 -c '
           import os, pathlib
@@ -117,12 +120,7 @@ jobs:
           '
 
       - name: Build unsigned Release iOS app & package .ipa (when secrets configured)
-        if: ${{ secrets.SUPABASE_URL != '' && secrets.SUPABASE_ANON_KEY != '' && secrets.GOOGLE_IOS_CLIENT_ID != '' }}
-        env:
-          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
-          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
-          GOOGLE_WEB_CLIENT_ID: ${{ secrets.GOOGLE_WEB_CLIENT_ID }}
-          GOOGLE_IOS_CLIENT_ID: ${{ secrets.GOOGLE_IOS_CLIENT_ID }}
+        if: ${{ env.SUPABASE_URL != '' && env.SUPABASE_ANON_KEY != '' && env.GOOGLE_IOS_CLIENT_ID != '' }}
         run: |
           cat <<EOF > dart_defines.json
           {
@@ -140,7 +138,7 @@ jobs:
           zip -r -y build/ios/ipa/smart_locker_unsigned.ipa Payload
 
       - name: Build Debug iOS verification fallback (no release secrets)
-        if: ${{ secrets.SUPABASE_URL == '' || secrets.GOOGLE_IOS_CLIENT_ID == '' }}
+        if: ${{ env.SUPABASE_URL == '' || env.GOOGLE_IOS_CLIENT_ID == '' }}
         run: flutter build ios --debug --no-codesign --dart-define=USE_MOCK=true
 
       - name: Upload iOS artifact
