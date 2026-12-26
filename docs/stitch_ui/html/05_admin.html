@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+
+<html class="light" lang="th"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SmartDoorLock - ผู้ดูแลระบบ</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary-fixed-dim": "#ffb3b5",
+            "surface-dim": "#d3daef",
+            "on-error-container": "#93000a",
+            "on-secondary": "#ffffff",
+            "on-surface-variant": "#3f4941",
+            "tertiary-fixed": "#ffdada",
+            "on-primary-fixed-variant": "#00522f",
+            "surface-bright": "#f9f9ff",
+            "surface-container-low": "#f1f3ff",
+            "on-secondary-container": "#266f47",
+            "surface-variant": "#dce2f7",
+            "inverse-surface": "#293040",
+            "surface-container": "#e9edff",
+            "secondary-fixed": "#a8f3c1",
+            "secondary-container": "#a5f0be",
+            "tertiary": "#8b363d",
+            "primary": "#005f37",
+            "secondary": "#216b43",
+            "primary-fixed": "#98f6bb",
+            "inverse-primary": "#7cd9a0",
+            "secondary-fixed-dim": "#8dd6a6",
+            "on-primary-container": "#a6ffc6",
+            "surface": "#f9f9ff",
+            "on-primary": "#ffffff",
+            "on-tertiary-container": "#ffe6e6",
+            "on-tertiary-fixed": "#40000c",
+            "on-surface": "#141b2b",
+            "surface-container-highest": "#dce2f7",
+            "on-tertiary-fixed-variant": "#7d2a33",
+            "on-error": "#ffffff",
+            "surface-container-lowest": "#ffffff",
+            "outline": "#6f7a70",
+            "surface-tint": "#006d40",
+            "on-tertiary": "#ffffff",
+            "error-container": "#ffdad6",
+            "error": "#ba1a1a",
+            "on-background": "#141b2b",
+            "primary-container": "#0f7a4a",
+            "on-secondary-fixed": "#002110",
+            "inverse-on-surface": "#edf0ff",
+            "outline-variant": "#becabe",
+            "background": "#f9f9ff",
+            "on-secondary-fixed-variant": "#00522e",
+            "tertiary-container": "#aa4d54",
+            "surface-container-high": "#e1e8fd",
+            "on-primary-fixed": "#002110",
+            "primary-fixed-dim": "#7cd9a0"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {},
+          "fontFamily": {
+            "headline": ["Google Sans"],
+            "display": ["Google Sans"],
+            "body": ["Google Sans"],
+            "label": ["Google Sans"]
+          },
+          "fontSize": {}
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Google Sans', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+    }
+    .two-tone-icon {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface min-h-screen flex justify-center">
+<div class="w-full max-w-[390px] min-h-screen bg-surface flex flex-col relative pb-24">
+<!-- Top Header -->
+<header class="bg-surface sticky top-0 z-20 flex justify-between items-center w-full px-5 h-16">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-primary-container text-[24px]" data-icon="shield_lock">shield_lock</span>
+<h1 class="text-xl font-headline font-bold text-on-surface tracking-tight">ผู้ดูแลระบบ</h1>
+</div>
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-fixed/40 text-primary-container">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+<span class="text-xs font-bold">ออนไลน์</span>
+</div>
+</header>
+<!-- Main Content -->
+<main class="px-4 pt-2 flex flex-col gap-4 flex-1">
+<!-- 2-Column Compartment Status Summary Row -->
+<section class="grid grid-cols-2 gap-3">
+<!-- Card 1: Compartment 1 (Locked) -->
+<div class="bg-surface-container-lowest border border-outline-variant/60 rounded-xl p-4 flex flex-col justify-between gap-3">
+<div class="flex items-center justify-between">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface text-[22px]" data-icon="lock">lock</span>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-on-surface text-on-primary text-[11px] font-bold">ล็อคอยู่</span>
+</div>
+<span class="text-base font-bold text-on-surface">ตู้ที่ 1</span>
+</div>
+<!-- Card 2: Compartment 2 (Open) -->
+<div class="bg-surface-container-lowest border border-outline-variant/60 rounded-xl p-4 flex flex-col justify-between gap-3">
+<div class="flex items-center justify-between">
+<div class="w-10 h-10 rounded-lg bg-primary-fixed/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary-container text-[22px]" data-icon="door_open">door_open</span>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-primary-fixed/40 text-primary-container text-[11px] font-bold">เปิดอยู่</span>
+</div>
+<span class="text-base font-bold text-on-surface">ตู้ที่ 2</span>
+</div>
+</section>
+<!-- Quick Actions Card -->
+<section class="bg-surface-container-lowest border border-outline-variant/60 rounded-xl p-4 flex flex-col gap-3">
+<h2 class="text-sm font-bold text-on-surface-variant">คำสั่งด่วน</h2>
+<button class="w-full h-[52px] rounded-xl bg-error text-on-error font-bold text-[15px] flex items-center justify-center gap-2 active:scale-95 transition-all duration-150" id="unlockAllBtn" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="lock_open">lock_open</span>
+<span>ปลดล็อคทั้ง 2 ตู้</span>
+</button>
+<button class="w-full h-12 rounded-xl bg-surface-container-lowest border border-on-surface text-on-surface font-bold text-[15px] flex items-center justify-center gap-2 active:scale-95 transition-all duration-150 hover:bg-surface-container-low" id="unblockKeypadBtn" type="button">
+<span class="material-symbols-outlined text-[20px] text-primary-container" data-icon="shield">shield</span>
+<span>ยกเลิกระงับแป้นพิมพ์</span>
+</button>
+</section>
+<!-- Icon-Led Navigation Cards -->
+<section class="flex flex-col gap-3">
+<!-- Card A: User Management -->
+<button class="w-full bg-surface-container-lowest border border-outline-variant/60 rounded-xl p-3.5 flex items-center justify-between active:scale-95 transition-all duration-150 hover:bg-surface-container-low" type="button">
+<div class="flex items-center gap-3.5">
+<div class="w-11 h-11 rounded-xl bg-primary-fixed/40 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary-container text-[24px]" data-icon="group">group</span>
+</div>
+<span class="text-base font-bold text-on-surface">จัดการผู้ใช้</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-[22px]" data-icon="chevron_right">chevron_right</span>
+</button>
+<!-- Card B: Servo Tuning -->
+<button class="w-full bg-surface-container-lowest border border-outline-variant/60 rounded-xl p-3.5 flex items-center justify-between active:scale-95 transition-all duration-150 hover:bg-surface-container-low" type="button">
+<div class="flex items-center gap-3.5">
+<div class="w-11 h-11 rounded-xl bg-primary-fixed/40 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary-container text-[24px]" data-icon="build">build</span>
+</div>
+<span class="text-base font-bold text-on-surface">จูนเซอร์โว 360°</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-[22px]" data-icon="chevron_right">chevron_right</span>
+</button>
+</section>
+</main>
+<!-- Toast Feedback -->
+<div class="fixed bottom-24 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface px-4 py-2.5 rounded-full text-xs font-bold opacity-0 pointer-events-none transition-opacity duration-200 z-30 whitespace-nowrap" id="toast">
+      ดำเนินการเรียบร้อย
+    </div>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] bg-surface-container-lowest h-20 px-2 flex items-center justify-around z-20">
+<button class="flex flex-col items-center justify-center gap-1 w-16 h-14 rounded-xl text-on-surface-variant active:scale-95 transition-all" type="button">
+<span class="material-symbols-outlined text-[24px]" data-icon="home">home</span>
+<span class="text-[11px] font-medium">หน้าหลัก</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-1 w-16 h-14 rounded-xl text-on-surface-variant active:scale-95 transition-all" type="button">
+<span class="material-symbols-outlined text-[24px]" data-icon="history">history</span>
+<span class="text-[11px] font-medium">ประวัติ</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-1 w-20 h-14 rounded-xl bg-primary-fixed/40 text-primary-container active:scale-95 transition-all" type="button">
+<span class="material-symbols-outlined text-[24px]" data-icon="verified_user" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+<span class="text-[11px] font-bold">ผู้ดูแล</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-1 w-16 h-14 rounded-xl text-on-surface-variant active:scale-95 transition-all" type="button">
+<span class="material-symbols-outlined text-[24px]" data-icon="settings">settings</span>
+<span class="text-[11px] font-medium">ตั้งค่า</span>
+</button>
+</nav>
+</div>
+<script>
+    const toast = document.getElementById('toast');
+    let toastTimer;
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 2000);
+    }
+
+    document.getElementById('unlockAllBtn').addEventListener('click', () => {
+      showToast('ส่งคำสั่งปลดล็อคทั้ง 2 ตู้แล้ว');
+    });
+
+    document.getElementById('unblockKeypadBtn').addEventListener('click', () => {
+      showToast('ยกเลิกระงับแป้นพิมพ์แล้ว');
+    });
+  </script>
+</body></html>

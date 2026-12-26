@@ -1,0 +1,21 @@
+# Credentials (NEVER commit real secrets)
+SmartDoorLock/secrets.h
+**/.env
+backend/supabase/.env
+backend/supabase/.temp/
+
+# Build artifacts
+build/
+.pio/
+*.bin
+*.elf
+*.map
+*.tmp
+
+# OS / Editor files
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+*.drawio.bkp
+*.orig

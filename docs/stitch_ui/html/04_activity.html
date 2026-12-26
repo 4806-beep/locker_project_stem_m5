@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+
+<html lang="th"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SmartDoorLock - ประวัติ</title>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "inverse-surface": "#293040",
+            "surface-variant": "#dce2f7",
+            "primary-fixed": "#98f6bb",
+            "surface": "#f9f9ff",
+            "on-primary-fixed": "#002110",
+            "on-tertiary": "#ffffff",
+            "on-secondary-fixed-variant": "#00522e",
+            "secondary-container": "#a5f0be",
+            "on-primary-container": "#a6ffc6",
+            "on-secondary-container": "#266f47",
+            "tertiary-fixed": "#ffdada",
+            "surface-container-lowest": "#ffffff",
+            "on-surface": "#141b2b",
+            "primary": "#005f37",
+            "secondary-fixed-dim": "#8dd6a6",
+            "error": "#ba1a1a",
+            "on-error": "#ffffff",
+            "primary-fixed-dim": "#7cd9a0",
+            "tertiary-fixed-dim": "#ffb3b5",
+            "on-primary-fixed-variant": "#00522f",
+            "on-background": "#141b2b",
+            "on-secondary-fixed": "#002110",
+            "tertiary-container": "#aa4d54",
+            "on-primary": "#ffffff",
+            "on-tertiary-fixed": "#40000c",
+            "surface-tint": "#006d40",
+            "on-tertiary-fixed-variant": "#7d2a33",
+            "surface-container-high": "#e1e8fd",
+            "secondary": "#216b43",
+            "surface-container": "#e9edff",
+            "secondary-fixed": "#a8f3c1",
+            "on-tertiary-container": "#ffe6e6",
+            "surface-dim": "#d3daef",
+            "on-surface-variant": "#3f4941",
+            "tertiary": "#8b363d",
+            "inverse-on-surface": "#edf0ff",
+            "on-secondary": "#ffffff",
+            "error-container": "#ffdad6",
+            "on-error-container": "#93000a",
+            "surface-container-low": "#f1f3ff",
+            "surface-bright": "#f9f9ff",
+            "outline-variant": "#becabe",
+            "background": "#f9f9ff",
+            "outline": "#6f7a70",
+            "surface-container-highest": "#dce2f7",
+            "primary-container": "#0f7a4a",
+            "inverse-primary": "#7cd9a0"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {},
+          "fontFamily": {
+            "headline": [
+              "Google Sans"
+            ],
+            "display": [
+              "Google Sans"
+            ],
+            "body": [
+              "Google Sans"
+            ],
+            "label": [
+              "Google Sans"
+            ]
+          },
+          "fontSize": {}
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Google Sans', sans-serif;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface-container-low text-on-surface antialiased min-h-screen flex justify-center">
+<div class="w-full max-w-[390px] min-h-screen bg-surface relative flex flex-col shadow-sm">
+<!-- TopAppBar (Shared Component) -->
+<header class="bg-surface dark:bg-inverse-surface docked full-width top-0 sticky z-20">
+<div class="flex justify-between items-center w-full px-4 h-14">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container dark:text-inverse-primary text-2xl" data-icon="shield_lock">shield_lock</span>
+<span class="text-lg font-headline font-bold text-on-surface dark:text-inverse-on-surface tracking-tight">SmartDoorLock</span>
+</div>
+<div class="w-8 h-8 rounded-full bg-surface-container-lowest flex items-center justify-center border border-outline-variant/40">
+<span class="material-symbols-outlined text-on-surface text-lg" data-icon="notifications">notifications</span>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 px-4 pt-2 pb-28">
+<!-- Page Title -->
+<div class="mb-4">
+<h1 class="text-2xl font-headline font-bold text-on-surface tracking-tight">ประวัติ</h1>
+</div>
+<!-- Filter Tabs -->
+<div aria-label="ตัวกรองประวัติ" class="flex items-center gap-2 mb-5" role="tablist">
+<button class="filter-tab px-4 py-2 rounded-full text-sm font-medium bg-on-surface text-surface-container-lowest transition-all duration-150 active:scale-95" data-filter="all" type="button">
+          ทั้งหมด
+        </button>
+<button class="filter-tab px-4 py-2 rounded-full text-sm font-medium bg-surface-container-lowest text-on-surface border border-outline-variant/60 transition-all duration-150 active:scale-95" data-filter="open-close" type="button">
+          เปิด-ปิด
+        </button>
+<button class="filter-tab px-4 py-2 rounded-full text-sm font-medium bg-surface-container-lowest text-on-surface border border-outline-variant/60 transition-all duration-150 active:scale-95" data-filter="alert" type="button">
+          แจ้งเตือน
+        </button>
+</div>
+<!-- Activity List -->
+<div class="flex flex-col gap-3" id="activity-list">
+<!-- Row 1: Normal Unlock -->
+<div class="activity-card bg-surface-container-lowest border border-outline-variant/60 rounded-xl p-3 flex items-center justify-between transition-all duration-150" data-category="open-close">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-fixed/40 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary-container text-xl" data-icon="lock_open">lock_open</span>
+</div>
+<span class="font-bold text-on-surface text-base">ปลดล็อคตู้</span>
+</div>
+<div class="flex flex-col items-end gap-0.5">
+<span class="text-xs font-medium text-on-surface-variant bg-surface-container-low px-2 py-0.5 rounded-full">ตู้ที่ 1</span>
+<span class="text-xs text-on-surface-variant tabular-nums">14:20</span>
+</div>
+</div>
+<!-- Row 2: Normal Lock -->
+<div class="activity-card bg-surface-container-lowest border border-outline-variant/60 rounded-xl p-3 flex items-center justify-between transition-all duration-150" data-category="open-close">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-surface text-xl" data-icon="lock">lock</span>
+</div>
+<span class="font-bold text-on-surface text-base">ล็อคตู้เรียบร้อย</span>
+</div>
+<div class="flex flex-col items-end gap-0.5">
+<span class="text-xs font-medium text-on-surface-variant bg-surface-container-low px-2 py-0.5 rounded-full">ตู้ที่ 1</span>
+<span class="text-xs text-on-surface-variant tabular-nums">14:15</span>
+</div>
+</div>
+<!-- Row 3: Alert -->
+<div class="activity-card bg-error-container/40 border border-error/30 rounded-xl p-3 flex items-center justify-between transition-all duration-150" data-category="alert">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-lowest flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-error text-xl" data-icon="warning">warning</span>
+</div>
+<span class="font-bold text-error text-base">เปิดตู้ผิดปกติ</span>
+</div>
+<div class="flex flex-col items-end gap-0.5">
+<span class="text-xs font-medium text-error bg-surface-container-lowest/80 px-2 py-0.5 rounded-full">ตู้ที่ 1</span>
+<span class="text-xs text-error/80 tabular-nums">09:05</span>
+</div>
+</div>
+<!-- Row 4: Create PIN -->
+<div class="activity-card bg-surface-container-lowest border border-outline-variant/60 rounded-xl p-3 flex items-center justify-between transition-all duration-150" data-category="open-close">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-fixed/40 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary-container text-xl" data-icon="key">key</span>
+</div>
+<span class="font-bold text-on-surface text-base">สร้างรหัส 4 หลัก</span>
+</div>
+<div class="flex flex-col items-end gap-0.5">
+<span class="text-xs font-medium text-on-surface-variant bg-surface-container-low px-2 py-0.5 rounded-full">ตู้ที่ 1</span>
+<span class="text-xs text-on-surface-variant tabular-nums">08:50</span>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 w-full max-w-[390px] bg-surface-container-lowest shadow-[0_-4px_20px_-4px_rgba(20,27,43,0.06)] z-30">
+<div class="flex justify-around items-center h-16 px-2">
+<!-- Tab 1: หน้าหลัก -->
+<a class="flex flex-col items-center justify-center gap-1 flex-1 py-1 text-on-surface-variant active:scale-95 transition-transform" href="#">
+<div class="px-4 py-1 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-2xl" data-icon="home">home</span>
+</div>
+<span class="text-xs font-medium">หน้าหลัก</span>
+</a>
+<!-- Tab 2: ประวัติ (Active) -->
+<a class="flex flex-col items-center justify-center gap-1 flex-1 py-1 text-primary-container active:scale-95 transition-transform" href="#">
+<div class="px-4 py-1 rounded-full bg-primary-fixed/40 flex items-center justify-center">
+<span class="material-symbols-outlined text-2xl text-primary-container" data-icon="history">history</span>
+</div>
+<span class="text-xs font-bold text-on-surface">ประวัติ</span>
+</a>
+<!-- Tab 3: ตั้งค่า -->
+<a class="flex flex-col items-center justify-center gap-1 flex-1 py-1 text-on-surface-variant active:scale-95 transition-transform" href="#">
+<div class="px-4 py-1 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-2xl" data-icon="settings">settings</span>
+</div>
+<span class="text-xs font-medium">ตั้งค่า</span>
+</a>
+</div>
+</nav>
+</div>
+<script>
+    const filterTabs = document.querySelectorAll('.filter-tab');
+    const activityCards = document.querySelectorAll('.activity-card');
+
+    filterTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const selectedFilter = tab.getAttribute('data-filter');
+
+        filterTabs.forEach(t => {
+          t.classList.remove('bg-on-surface', 'text-surface-container-lowest');
+          t.classList.add('bg-surface-container-lowest', 'text-on-surface', 'border', 'border-outline-variant/60');
+        });
+
+        tab.classList.remove('bg-surface-container-lowest', 'text-on-surface', 'border', 'border-outline-variant/60');
+        tab.classList.add('bg-on-surface', 'text-surface-container-lowest');
+
+        activityCards.forEach(card => {
+          const category = card.getAttribute('data-category');
+          if (selectedFilter === 'all' || category === selectedFilter) {
+            card.style.display = 'flex';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+  </script>
+</body></html>

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+
+<html class="light" lang="th"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>SmartDoorLock — หน้าหลัก</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary-fixed-variant": "#00522f",
+            "secondary": "#216b43",
+            "on-primary-fixed": "#002110",
+            "on-secondary-container": "#266f47",
+            "primary-container": "#0f7a4a",
+            "surface": "#f9f9ff",
+            "on-secondary-fixed": "#002110",
+            "on-primary": "#ffffff",
+            "surface-container-low": "#f1f3ff",
+            "surface-tint": "#006d40",
+            "on-error": "#ffffff",
+            "inverse-on-surface": "#edf0ff",
+            "on-secondary": "#ffffff",
+            "on-background": "#141b2b",
+            "outline-variant": "#becabe",
+            "surface-variant": "#dce2f7",
+            "tertiary": "#8b363d",
+            "error": "#ba1a1a",
+            "error-container": "#ffdad6",
+            "on-surface-variant": "#3f4941",
+            "surface-container-highest": "#dce2f7",
+            "on-tertiary-fixed": "#40000c",
+            "tertiary-container": "#aa4d54",
+            "secondary-container": "#a5f0be",
+            "on-tertiary-container": "#ffe6e6",
+            "surface-bright": "#f9f9ff",
+            "secondary-fixed-dim": "#8dd6a6",
+            "background": "#f9f9ff",
+            "surface-container": "#e9edff",
+            "on-surface": "#141b2b",
+            "tertiary-fixed": "#ffdada",
+            "on-primary-container": "#a6ffc6",
+            "surface-dim": "#d3daef",
+            "primary-fixed-dim": "#7cd9a0",
+            "primary": "#005f37",
+            "on-tertiary-fixed-variant": "#7d2a33",
+            "inverse-surface": "#293040",
+            "inverse-primary": "#7cd9a0",
+            "tertiary-fixed-dim": "#ffb3b5",
+            "on-tertiary": "#ffffff",
+            "secondary-fixed": "#a8f3c1",
+            "outline": "#6f7a70",
+            "surface-container-high": "#e1e8fd",
+            "surface-container-lowest": "#ffffff",
+            "on-error-container": "#93000a",
+            "primary-fixed": "#98f6bb",
+            "on-secondary-fixed-variant": "#00522e"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {},
+          "fontFamily": {
+            "headline": [
+              "Google Sans"
+            ],
+            "display": [
+              "Google Sans"
+            ],
+            "body": [
+              "Google Sans"
+            ],
+            "label": [
+              "Google Sans"
+            ]
+          },
+          "fontSize": {}
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Google Sans', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex justify-center">
+<!-- Mobile-first 390px container -->
+<div class="w-full max-w-[390px] min-h-screen flex flex-col bg-background relative pb-36">
+<!-- Top Header -->
+<header class="flex justify-between items-center w-full px-5 pt-6 pb-4">
+<h1 class="text-2xl font-headline font-bold text-on-surface tracking-tight">หน้าหลัก</h1>
+<div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-secondary-container/60 text-on-secondary-container">
+<span class="material-symbols-outlined text-[18px] text-primary-container" data-icon="wifi">wifi</span>
+<span class="text-xs font-medium leading-none">ออนไลน์</span>
+</div>
+</header>
+<!-- Main Content -->
+<main class="px-5 flex-1 flex flex-col gap-5">
+<!-- Hero Compartment Card -->
+<section class="bg-surface-container-lowest border border-outline-variant/60 rounded-xl p-5 shadow-sm">
+<!-- Upper Section -->
+<div class="flex items-center justify-between gap-4 pb-5">
+<!-- Left: Minimalist Geometric Compartment Door Illustration -->
+<div class="w-20 h-20 rounded-xl bg-surface-container-low flex items-center justify-center shrink-0">
+<svg aria-hidden="true" fill="none" height="48" viewbox="0 0 48 48" width="48" xmlns="http://www.w3.org/2000/svg">
+<rect class="text-on-surface" height="36" rx="4" stroke="currentColor" stroke-width="2.5" width="30" x="9" y="6"></rect>
+<line class="text-primary-container" stroke="currentColor" stroke-linecap="round" stroke-width="2.5" x1="15" x2="25" y1="13" y2="13"></line>
+<circle class="text-primary-container" cx="32" cy="24" fill="currentColor" r="2.5"></circle>
+<rect class="text-on-surface" height="4" rx="1.5" stroke="currentColor" stroke-width="2" width="10" x="14" y="31"></rect>
+</svg>
+</div>
+<!-- Right: Locker Title & Status Pill -->
+<div class="flex-1 flex flex-col items-end justify-center gap-2">
+<h2 class="text-2xl font-headline font-bold text-on-surface tracking-tight">ตู้ที่ 1</h2>
+<div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-inverse-surface text-inverse-on-surface">
+<span class="material-symbols-outlined text-[16px]" data-icon="lock">lock</span>
+<span class="text-xs font-medium leading-none">ล็อคอยู่</span>
+</div>
+</div>
+</div>
+<!-- Lower Section: 4-Digit Single-Use PIN Box -->
+<div class="bg-surface-container-low rounded-xl p-4 flex flex-col gap-3.5">
+<!-- Header Row -->
+<div class="flex items-center justify-between gap-2">
+<span class="text-sm font-medium text-on-surface-variant">รหัสเปิดตู้</span>
+<div class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FFFBEB] text-[#B45309]" id="countdown-pill">
+<span class="material-symbols-outlined text-[14px]" data-icon="schedule">schedule</span>
+<span class="text-xs font-medium tabular-nums leading-none" id="countdown-text">เหลือเวลา 00:54</span>
+</div>
+</div>
+<!-- Center: PIN Digits & Actions -->
+<div class="flex items-center justify-between gap-2 py-1">
+<button aria-label="ซ่อนหรือแสดงรหัส" class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container active:scale-95 transition-all shrink-0" id="toggle-pin-btn" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="visibility_off" id="toggle-pin-icon">visibility_off</span>
+</button>
+<div class="font-headline font-bold text-on-surface tabular-nums tracking-[0.2em] select-none text-[30px] whitespace-nowrap" id="pin-display">
+              4 8 2 1
+            </div>
+<button class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full border border-primary-container text-primary-container text-xs font-medium hover:bg-secondary-container/40 active:scale-95 transition-all whitespace-nowrap shrink-0" id="copy-pin-btn" type="button">
+<span class="material-symbols-outlined text-[16px]" data-icon="content_copy" id="copy-pin-icon">content_copy</span>
+<span id="copy-pin-label">คัดลอก</span>
+</button>
+</div>
+<!-- Micro 4-word caption -->
+<p class="text-center text-xs text-on-surface-variant font-medium">กดรหัสที่แป้นหน้าตู้</p>
+</div>
+</section>
+</main>
+<!-- Sticky Bottom Thumb-Zone CTA + Bottom Navigation -->
+<div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-30 flex flex-col">
+<!-- Sticky 56px Emerald CTA -->
+<div class="px-5 pb-3 pt-2 bg-gradient-to-t from-background via-background/95 to-transparent">
+<button class="w-full h-14 rounded-xl bg-primary-container text-on-primary font-headline font-bold text-base flex items-center justify-center gap-2 shadow-md hover:bg-primary active:scale-[0.98] transition-all" id="new-pin-btn" type="button">
+<span class="material-symbols-outlined text-[22px]" data-icon="key">key</span>
+<span>ขอรหัสใหม่</span>
+</button>
+</div>
+<!-- Clean White Bottom Navigation Bar -->
+<nav aria-label="เมนูหลัก" class="bg-surface-container-lowest shadow-[0_-4px_20px_rgba(20,27,43,0.05)] px-4 py-2 flex items-center justify-around">
+<!-- Tab 1: Active -->
+<a class="flex flex-col items-center gap-1 py-1 px-4 rounded-xl active:scale-95 transition-all" href="#">
+<div class="px-4 py-1 rounded-full bg-secondary-container/60 flex items-center justify-center">
+<span class="material-symbols-outlined text-[24px] text-primary-container" data-icon="home">home</span>
+</div>
+<span class="text-xs font-bold text-on-surface">หน้าหลัก</span>
+</a>
+<!-- Tab 2: Inactive -->
+<a class="flex flex-col items-center gap-1 py-1 px-4 rounded-xl text-on-surface-variant hover:bg-surface-container-low active:scale-95 transition-all" href="#">
+<div class="px-4 py-1 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-[24px] text-on-surface-variant" data-icon="history">history</span>
+</div>
+<span class="text-xs font-medium text-on-surface-variant">ประวัติ</span>
+</a>
+<!-- Tab 3: Inactive -->
+<a class="flex flex-col items-center gap-1 py-1 px-4 rounded-xl text-on-surface-variant hover:bg-surface-container-low active:scale-95 transition-all" href="#">
+<div class="px-4 py-1 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-[24px] text-on-surface-variant" data-icon="settings">settings</span>
+</div>
+<span class="text-xs font-medium text-on-surface-variant">ตั้งค่า</span>
+</a>
+</nav>
+</div>
+</div>
+<script>
+    (function () {
+      let currentPin = "4821";
+      let isPinVisible = true;
+      let secondsLeft = 54;
+
+      const pinDisplay = document.getElementById("pin-display");
+      const togglePinBtn = document.getElementById("toggle-pin-btn");
+      const togglePinIcon = document.getElementById("toggle-pin-icon");
+      const copyPinBtn = document.getElementById("copy-pin-btn");
+      const copyPinLabel = document.getElementById("copy-pin-label");
+      const copyPinIcon = document.getElementById("copy-pin-icon");
+      const countdownText = document.getElementById("countdown-text");
+      const newPinBtn = document.getElementById("new-pin-btn");
+
+      function renderPin() {
+        if (isPinVisible) {
+          pinDisplay.textContent = currentPin.split("").join(" ");
+          togglePinIcon.textContent = "visibility_off";
+        } else {
+          pinDisplay.textContent = "• • • •";
+          togglePinIcon.textContent = "visibility";
+        }
+      }
+
+      function formatTime(sec) {
+        const m = String(Math.floor(sec / 60)).padStart(2, "0");
+        const s = String(sec % 60).padStart(2, "0");
+        return `เหลือเวลา ${m}:${s}`;
+      }
+
+      togglePinBtn.addEventListener("click", () => {
+        isPinVisible = !isPinVisible;
+        renderPin();
+      });
+
+      copyPinBtn.addEventListener("click", async () => {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(currentPin);
+          }
+        } catch (e) {}
+        copyPinLabel.textContent = "คัดลอกแล้ว";
+        copyPinIcon.textContent = "check";
+        setTimeout(() => {
+          copyPinLabel.textContent = "คัดลอก";
+          copyPinIcon.textContent = "content_copy";
+        }, 1500);
+      });
+
+      newPinBtn.addEventListener("click", () => {
+        currentPin = String(Math.floor(1000 + Math.random() * 9000));
+        isPinVisible = true;
+        secondsLeft = 60;
+        renderPin();
+        countdownText.textContent = formatTime(secondsLeft);
+      });
+
+      setInterval(() => {
+        if (secondsLeft > 0) {
+          secondsLeft -= 1;
+          countdownText.textContent = formatTime(secondsLeft);
+        }
+      }, 1000);
+    })();
+  </script>
+</body></html>

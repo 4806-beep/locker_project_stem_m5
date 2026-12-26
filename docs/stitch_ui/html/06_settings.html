@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+
+<html lang="th"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ตั้งค่า - SmartDoorLock</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary-fixed": "#ffdada",
+            "on-tertiary-fixed": "#40000c",
+            "inverse-primary": "#7cd9a0",
+            "primary-fixed": "#98f6bb",
+            "on-tertiary-fixed-variant": "#7d2a33",
+            "secondary-fixed": "#a8f3c1",
+            "on-secondary-fixed": "#002110",
+            "inverse-on-surface": "#edf0ff",
+            "tertiary": "#8b363d",
+            "background": "#f9f9ff",
+            "surface-dim": "#d3daef",
+            "primary": "#005f37",
+            "surface-container": "#e9edff",
+            "on-surface-variant": "#3f4941",
+            "secondary": "#216b43",
+            "tertiary-fixed-dim": "#ffb3b5",
+            "surface-container-highest": "#dce2f7",
+            "secondary-container": "#a5f0be",
+            "on-secondary-fixed-variant": "#00522e",
+            "on-primary-fixed-variant": "#00522f",
+            "primary-fixed-dim": "#7cd9a0",
+            "surface-container-high": "#e1e8fd",
+            "on-tertiary-container": "#ffe6e6",
+            "surface-container-low": "#f1f3ff",
+            "on-primary": "#ffffff",
+            "surface-variant": "#dce2f7",
+            "on-secondary": "#ffffff",
+            "on-secondary-container": "#266f47",
+            "on-error-container": "#93000a",
+            "secondary-fixed-dim": "#8dd6a6",
+            "on-tertiary": "#ffffff",
+            "on-background": "#141b2b",
+            "primary-container": "#0f7a4a",
+            "on-error": "#ffffff",
+            "tertiary-container": "#aa4d54",
+            "outline": "#6f7a70",
+            "surface-bright": "#f9f9ff",
+            "error-container": "#ffdad6",
+            "surface": "#f9f9ff",
+            "surface-tint": "#006d40",
+            "inverse-surface": "#293040",
+            "on-primary-container": "#a6ffc6",
+            "outline-variant": "#becabe",
+            "on-surface": "#141b2b",
+            "surface-container-lowest": "#ffffff",
+            "on-primary-fixed": "#002110",
+            "error": "#ba1a1a"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {},
+          "fontFamily": {
+            "headline": [
+              "Google Sans"
+            ],
+            "display": [
+              "Google Sans"
+            ],
+            "body": [
+              "Google Sans"
+            ],
+            "label": [
+              "Google Sans"
+            ]
+          },
+          "fontSize": {}
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Google Sans', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface min-h-screen flex justify-center">
+<div class="w-full max-w-[390px] min-h-screen bg-surface flex flex-col relative pb-24">
+<header class="bg-surface dark:bg-inverse-surface docked full-width top-0 sticky z-20 flex justify-between items-center w-full px-4 h-14">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-primary-container dark:text-inverse-primary text-[22px]" data-icon="shield_lock">shield_lock</span>
+<span class="text-lg font-headline font-bold text-on-surface dark:text-inverse-on-surface tracking-tight">SmartDoorLock</span>
+</div>
+<div class="w-8"></div>
+</header>
+<main class="flex-1 px-4 pt-2 flex flex-col gap-5">
+<h1 class="text-2xl font-headline font-bold text-on-surface tracking-tight">ตั้งค่า</h1>
+<section class="bg-surface-container-lowest border border-outline-variant/60 rounded-xl p-4 flex items-center justify-between gap-3">
+<div class="flex items-center gap-3.5 min-w-0">
+<div class="w-11 h-11 rounded-xl bg-secondary-container/40 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary-container text-[22px]" data-icon="mail">mail</span>
+</div>
+<div class="min-w-0">
+<p class="text-[15px] font-bold text-on-surface truncate">เจ้าของตู้ที่ 1</p>
+<p class="text-xs text-on-surface-variant truncate mt-0.5">locker1@gmail.com</p>
+</div>
+</div>
+<span class="bg-on-surface text-surface-container-lowest text-xs font-medium px-3 py-1 rounded-full shrink-0">ตู้ที่ 1</span>
+</section>
+<section class="flex flex-col gap-2">
+<h2 class="text-xs font-bold text-on-surface-variant px-1">การแจ้งเตือน</h2>
+<div class="bg-surface-container-lowest border border-outline-variant/60 rounded-xl divide-y divide-outline-variant/40 overflow-hidden">
+<div class="h-14 px-4 flex items-center justify-between">
+<span class="text-[15px] font-medium text-on-surface">แจ้งเตือนบนอุปกรณ์</span>
+<button aria-checked="true" class="w-12 h-7 rounded-full bg-primary-container p-1 transition-colors duration-200 flex items-center justify-end cursor-pointer" onclick="toggleSwitch(this)" role="switch" type="button">
+<span class="w-5 h-5 rounded-full bg-on-primary shadow-sm transition-transform duration-200"></span>
+</button>
+</div>
+<div class="h-14 px-4 flex items-center justify-between">
+<span class="text-[15px] font-medium text-on-surface">แจ้งเตือนงัดแงะ</span>
+<button aria-checked="true" class="w-12 h-7 rounded-full bg-primary-container p-1 transition-colors duration-200 flex items-center justify-end cursor-pointer" onclick="toggleSwitch(this)" role="switch" type="button">
+<span class="w-5 h-5 rounded-full bg-on-primary shadow-sm transition-transform duration-200"></span>
+</button>
+</div>
+<div class="h-14 px-4 flex items-center justify-between">
+<span class="text-[15px] font-medium text-on-surface">แสดงรหัสบนหน้าจอล็อค</span>
+<button aria-checked="false" class="w-12 h-7 rounded-full bg-surface-variant p-1 transition-colors duration-200 flex items-center justify-start cursor-pointer" onclick="toggleSwitch(this)" role="switch" type="button">
+<span class="w-5 h-5 rounded-full bg-on-primary shadow-sm transition-transform duration-200"></span>
+</button>
+</div>
+</div>
+</section>
+<a class="bg-surface-container-lowest border border-outline-variant/60 rounded-xl h-14 px-4 flex items-center justify-between active:scale-[0.99] transition-transform" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary-container text-[22px]" data-icon="wifi">wifi</span>
+<span class="text-[15px] font-bold text-on-surface">ตั้งค่า Wi-Fi ตู้</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]" data-icon="chevron_right">chevron_right</span>
+</a>
+<div class="mt-auto pt-4">
+<button class="w-full h-[52px] bg-surface-container-lowest border border-error rounded-xl flex items-center justify-center gap-2 text-error font-bold text-[15px] active:scale-[0.98] transition-transform" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="logout">logout</span>
+<span>ออกจากระบบ</span>
+</button>
+</div>
+</main>
+<nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] bg-surface-container-lowest shadow-[0_-4px_20px_rgba(20,27,43,0.05)] h-16 px-4 flex items-center justify-around z-20">
+<a class="flex flex-col items-center justify-center gap-1 text-on-surface-variant px-4 py-1.5 rounded-full" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="home">home</span>
+<span class="text-[11px] font-medium">หน้าหลัก</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-1 text-on-surface-variant px-4 py-1.5 rounded-full" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="history">history</span>
+<span class="text-[11px] font-medium">ประวัติ</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-1 text-primary-container bg-secondary-container/40 px-5 py-1.5 rounded-full" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="tune">tune</span>
+<span class="text-[11px] font-bold">ตั้งค่า</span>
+</a>
+</nav>
+</div>
+<script>
+    function toggleSwitch(btn) {
+      const isChecked = btn.getAttribute('aria-checked') === 'true';
+      const nextState = !isChecked;
+      btn.setAttribute('aria-checked', String(nextState));
+      if (nextState) {
+        btn.classList.remove('bg-surface-variant', 'justify-start');
+        btn.classList.add('bg-primary-container', 'justify-end');
+      } else {
+        btn.classList.remove('bg-primary-container', 'justify-end');
+        btn.classList.add('bg-surface-variant', 'justify-start');
+      }
+    }
+  </script>
+</body></html>
